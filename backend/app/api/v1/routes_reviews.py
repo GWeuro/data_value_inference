@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from ..schemas.review import CreateReviewRequest, CreateReviewResponse
+from ...schemas.review import CreateReviewRequest, CreateReviewResponse
 
 router = APIRouter(tags=["reviews"])
 

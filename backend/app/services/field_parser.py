@@ -9,8 +9,7 @@ class RawFieldInput:
     name: str
 
 
-SEPARATORS = r"[
-,;，、]"
+SEPARATORS = r"[\n,;，、]"
 
 
 def parse_raw_fields(raw_input: str) -> List[RawFieldInput]:

@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .core.config import settings
-from .api import routes_health, routes_jobs, routes_reviews
+from .api.v1 import routes_health, routes_jobs, routes_reviews
 
 app = FastAPI(title="Data Value Inference Engine", version="0.1.0")
 

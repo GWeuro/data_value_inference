@@ -21,7 +21,7 @@ class CombinationCandidate:
     base_confidence: float
 
 
-RULES_DIR = Path(__file__).resolve().parent.parent / "rules"
+RULES_DIR = Path(__file__).resolve().parent.parent / "resources" / "rules"
 
 
 def _load_yaml(name: str) -> Dict[str, Any]:

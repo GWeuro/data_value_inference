@@ -1,20 +1,24 @@
+import time
+from pathlib import Path
 from typing import Any, Dict
 from uuid import UUID
-import time
+
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, delete
-from ..models.job import InferenceJob, RawField, JobStatus
-from ..models.llm import InferenceResult, ResultType, ResultSource
+
+from ..models.job import JobStatus
+from ..repositories.inference_results import replace_inference_results
+from ..repositories.jobs import get_job_by_id
+from ..repositories.raw_fields import replace_raw_fields
 from ..schemas.inference import InferenceResponse, InferenceMetrics
-from .field_parser import parse_raw_fields
-from .rule_engine import suggest_tags, suggest_combinations
-from .llm_gateway import PromptPayload, complete_json
-from .result_validator import validate_inference_result
+from ..services.field_parser import parse_raw_fields
+from ..services.rule_engine import suggest_tags, suggest_combinations
+from ..services.llm_gateway import PromptPayload, complete_json
+from ..services.result_validator import validate_inference_result
 from ..core.errors import APIError
-from pathlib import Path
 
 
-PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
+PROMPTS_DIR = Path(__file__).resolve().parent.parent / "resources" / "prompts"
+
 
 def _load_prompt(name: str) -> str:
     path = PROMPTS_DIR / name
@@ -25,7 +29,7 @@ def _load_prompt(name: str) -> str:
 
 async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceResponse:
     start = time.time()
-    job = (await session.execute(select(InferenceJob).where(InferenceJob.id == str(job_id)))).scalar_one_or_none()
+    job = await get_job_by_id(session, job_id)
     if not job:
         raise APIError("JOB_NOT_FOUND", "任务不存在", http_status=404)
 
@@ -34,14 +38,10 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
 
     # 1. 字段解析
     raw_fields_inputs = parse_raw_fields(job.raw_input)
-    # 清空旧 raw_fields
-    await session.execute(delete(RawField).where(RawField.job_id == job.id))
-    for idx, rf in enumerate(raw_fields_inputs):
-        session.add(RawField(job_id=job.id, raw_name=rf.name, position_index=idx))
+    field_names = [raw_field.name for raw_field in raw_fields_inputs]
+    await replace_raw_fields(session, job.id, field_names)
     job.field_count = len(raw_fields_inputs)
     await session.flush()
-
-    field_names = [rf.name for rf in raw_fields_inputs]
 
     # 2. 规则标签 & 组合候选
     tag_suggestions = suggest_tags(field_names)
@@ -98,57 +98,12 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
     output = validate_inference_result(llm_raw)
 
     # 6. 写入 inference_results（先清空旧结果）
-    await session.execute(delete(InferenceResult).where(InferenceResult.job_id == job.id))
-
-    import json as _json
-    total_conf = 0.0
     tag_count = len(output.single_field_values)
     scenario_count = len(output.emergent_scenarios)
+    total_conf = sum(value.confidence for value in output.single_field_values)
+    total_conf += sum(scenario.confidence for scenario in output.emergent_scenarios)
 
-    for v in output.single_field_values:
-        total_conf += v.confidence
-        session.add(
-            InferenceResult(
-                job_id=job.id,
-                result_type=ResultType.single_field,
-                payload_json=_json.dumps(v.model_dump(), ensure_ascii=False),
-                confidence=v.confidence,
-                source=ResultSource.mixed,
-            )
-        )
-
-    for s in output.emergent_scenarios:
-        total_conf += s.confidence
-        session.add(
-            InferenceResult(
-                job_id=job.id,
-                result_type=ResultType.emergent_scenario,
-                payload_json=_json.dumps(s.model_dump(), ensure_ascii=False),
-                confidence=s.confidence,
-                source=ResultSource.mixed,
-            )
-        )
-
-    # value_summary
-    session.add(
-        InferenceResult(
-            job_id=job.id,
-            result_type=ResultType.value_summary,
-            payload_json=_json.dumps({"value_summary": output.value_summary}, ensure_ascii=False),
-            confidence=None,
-            source=ResultSource.llm,
-        )
-    )
-
-    session.add(
-        InferenceResult(
-            job_id=job.id,
-            result_type=ResultType.project_entry_point,
-            payload_json=_json.dumps({"project_entry_points": output.project_entry_points}, ensure_ascii=False),
-            confidence=None,
-            source=ResultSource.llm,
-        )
-    )
+    await replace_inference_results(session, job.id, output)
 
     duration_ms = int((time.time() - start) * 1000)
     job.duration_ms = duration_ms
