@@ -1,0 +1,39 @@
+{
+  "single_field_values": [
+    {
+      "raw_field": "字段名",
+      "normalized_meaning": "标准化含义",
+      "value_tags": [
+        "IDENTITY"
+      ],
+      "potential_use": "潜在用途",
+      "confidence": 0.95,
+      "reasoning": "推理依据"
+    }
+  ],
+  "emergent_scenarios": [
+    {
+      "fields": [
+        "字段1",
+        "字段2"
+      ],
+      "scenario_name": "场景名称",
+      "business_goals": [
+        "增收"
+      ],
+      "logic": "核心逻辑",
+      "outputs": [
+        "输出A"
+      ],
+      "confidence": 0.88,
+      "why_combination_matters": "组合价值说明",
+      "data_gaps": [
+        "数据缺口字段"
+      ]
+    }
+  ],
+  "value_summary": "价值总结",
+  "project_entry_points": [
+    "项目切入点"
+  ]
+}

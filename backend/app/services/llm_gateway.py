@@ -1,0 +1,89 @@
+from dataclasses import dataclass
+from typing import Any, Dict
+import httpx
+from ..core.config import settings
+
+
+@dataclass
+class PromptPayload:
+    task_context: Dict[str, Any]
+    user_goals: list[str]
+    raw_fields: list[Dict[str, Any]]
+    rule_candidates: Dict[str, Any]
+    historical_confirmed_cases: list[Dict[str, Any]]
+
+
+async def _call_openai_compatible(json_payload: Dict[str, Any]) -> Dict[str, Any]:
+    assert settings.llm_base_url and settings.llm_api_key
+    url = settings.llm_base_url.rstrip("/") + "/chat/completions"
+    headers = {"Authorization": f"Bearer {settings.llm_api_key}"}
+    body = {
+        "model": settings.llm_model,
+        "temperature": settings.llm_temperature,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": json_payload["system_prompt"]},
+            {"role": "user", "content": json_payload["user_prompt"]},
+        ],
+    }
+    timeout = settings.llm_timeout_seconds
+    async with httpx.AsyncClient(timeout=timeout) as client:
+        resp = await client.post(url, headers=headers, json=body)
+        resp.raise_for_status()
+        data = resp.json()
+    content = data["choices"][0]["message"]["content"]
+    import json as _json
+    return _json.loads(content)
+
+
+async def complete_json(payload: PromptPayload, output_schema_json: str, system_prompt: str, user_prompt_template: str) -> Dict[str, Any]:
+    """Return structured JSON either from mock or real LLM."""
+    if settings.llm_provider == "mock":
+        # Deterministic simple mock, good enough for dev
+        fields = [f["name"] for f in payload.raw_fields]
+        single_field_values = []
+        for name in fields:
+            single_field_values.append(
+                {
+                    "raw_field": name,
+                    "normalized_meaning": name,
+                    "value_tags": ["IDENTITY" if any(k in name.lower() for k in ["id", "编号"]) else "STATUS"],
+                    "potential_use": f"基于 {name} 做基础统计与分组分析",
+                    "confidence": 0.9,
+                    "reasoning": f"Mock 推理：字段名 {name} 包含典型关键词。",
+                }
+            )
+        emergent_scenarios = []
+        if len(fields) >= 2:
+            emergent_scenarios.append(
+                {
+                    "fields": fields[:3],
+                    "scenario_name": "示例组合场景",
+                    "business_goals": payload.user_goals or ["增收"],
+                    "logic": "基于多个字段的组合统计进行业务洞察。",
+                    "outputs": ["示例指标A", "示例指标B"],
+                    "confidence": 0.85,
+                    "why_combination_matters": "多个字段组合后才具有交叉分析意义。",
+                    "data_gaps": [],
+                }
+            )
+        return {
+            "single_field_values": single_field_values,
+            "emergent_scenarios": emergent_scenarios,
+            "value_summary": "基于当前字段清单，初步形成了一套可用于演示的数据价值分析结果（Mock）。",
+            "project_entry_points": ["示例项目切入点1", "示例项目切入点2"],
+        }
+
+    # Real LLM
+    import json as _json
+    user_prompt = user_prompt_template.replace("{{user_goals_json}}", _json.dumps(payload.user_goals, ensure_ascii=False))
+    user_prompt = user_prompt.replace("{{raw_fields_json}}", _json.dumps(payload.raw_fields, ensure_ascii=False))
+    user_prompt = user_prompt.replace("{{rule_candidates_json}}", _json.dumps(payload.rule_candidates, ensure_ascii=False))
+    user_prompt = user_prompt.replace("{{historical_confirmed_cases_json}}", _json.dumps(payload.historical_confirmed_cases, ensure_ascii=False))
+    user_prompt = user_prompt.replace("{{output_schema_json}}", output_schema_json)
+
+    request_payload = {
+        "system_prompt": system_prompt,
+        "user_prompt": user_prompt,
+    }
+    return await _call_openai_compatible(request_payload)
