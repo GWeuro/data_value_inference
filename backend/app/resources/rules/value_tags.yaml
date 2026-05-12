@@ -4,7 +4,7 @@ rules:
     tag: IDENTITY
     confidence: 0.92
     match:
-      any_keywords: ["id", "ID", "编号", "编码", "代码", "code"]
+      any_keywords: ["id", "ID", "编号", "编码", "代码", "手机号", "手机", "电话", "code"]
     evidence_template: "字段名包含身份类关键词：{keyword}"
 
   - id: tag_time

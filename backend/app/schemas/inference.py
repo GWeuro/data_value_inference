@@ -20,7 +20,7 @@ class SingleFieldValue(BaseModel):
 
 
 class EmergentScenario(BaseModel):
-    fields: List[str] = Field(min_items=2, max_items=5)
+    fields: List[str] = Field(min_length=2, max_length=5)
     scenario_name: str
     business_goals: List[str]
     logic: str

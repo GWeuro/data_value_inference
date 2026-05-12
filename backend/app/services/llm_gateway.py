@@ -1,7 +1,11 @@
 from dataclasses import dataclass
 from typing import Any, Dict
+import json
+from json import JSONDecodeError
+import re
 import httpx
 from ..core.config import settings
+from ..core.errors import APIError
 
 
 @dataclass
@@ -20,20 +24,58 @@ async def _call_openai_compatible(json_payload: Dict[str, Any]) -> Dict[str, Any
     body = {
         "model": settings.llm_model,
         "temperature": settings.llm_temperature,
-        "response_format": {"type": "json_object"},
+        "max_tokens": settings.llm_max_tokens,
+        "response_format": {"type": "text"},
+        "stream": True,
         "messages": [
-            {"role": "system", "content": json_payload["system_prompt"]},
-            {"role": "user", "content": json_payload["user_prompt"]},
+            {"role": "system", "content": json_payload["system_prompt"] + "\n不要输出思考过程，不要输出 Markdown，只返回一个 JSON 对象。"},
+            {"role": "user", "content": "/no_think\n" + json_payload["user_prompt"]},
         ],
     }
     timeout = settings.llm_timeout_seconds
     async with httpx.AsyncClient(timeout=timeout) as client:
-        resp = await client.post(url, headers=headers, json=body)
-        resp.raise_for_status()
-        data = resp.json()
-    content = data["choices"][0]["message"]["content"]
-    import json as _json
-    return _json.loads(content)
+        async with client.stream("POST", url, headers=headers, json=body) as resp:
+            resp.raise_for_status()
+            content_parts: list[str] = []
+            async for line in resp.aiter_lines():
+                if not line.startswith("data: "):
+                    continue
+                data_line = line.removeprefix("data: ").strip()
+                if data_line == "[DONE]":
+                    break
+                chunk = json.loads(data_line)
+                delta = chunk["choices"][0].get("delta", {})
+                content_parts.append(delta.get("content") or "")
+    content = "".join(content_parts)
+    return _parse_json_content(content)
+
+
+def _parse_json_content(content: str) -> Dict[str, Any]:
+    content = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL).strip()
+    if content.startswith("```"):
+        content = re.sub(r"^```(?:json)?\s*", "", content)
+        content = re.sub(r"\s*```$", "", content).strip()
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError:
+        start = content.find("{")
+        end = content.rfind("}")
+        if start >= 0 and end > start:
+            try:
+                return json.loads(content[start : end + 1])
+            except JSONDecodeError as exc:
+                raise APIError(
+                    "LLM_JSON_INVALID",
+                    "LLM 输出不是完整 JSON，可能是 max_tokens 太小导致被截断",
+                    http_status=502,
+                    details={"error": str(exc), "content_length": len(content)},
+                ) from exc
+        raise APIError(
+            "LLM_JSON_INVALID",
+            "LLM 输出不是 JSON",
+            http_status=502,
+            details={"content_length": len(content)},
+        )
 
 
 async def complete_json(payload: PromptPayload, output_schema_json: str, system_prompt: str, user_prompt_template: str) -> Dict[str, Any]:

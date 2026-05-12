@@ -12,4 +12,4 @@ class TimestampMixin:
 
 
 def uuid_pk():
-    return mapped_column(primary_key=True, default=uuid.uuid4)
+    return mapped_column(primary_key=True, default=lambda: str(uuid.uuid4()))

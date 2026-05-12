@@ -92,7 +92,14 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
     output_schema_json = _load_prompt("output_schema_v1.json")
 
     # 4. 调用 LLM / Mock
-    llm_raw = await complete_json(payload, output_schema_json, system_prompt, user_prompt_template)
+    try:
+        llm_raw = await complete_json(payload, output_schema_json, system_prompt, user_prompt_template)
+    except APIError as e:
+        job.status = JobStatus.failed
+        job.error_code = e.detail["error"]["code"]
+        job.error_message = e.detail["error"]["message"]
+        await session.flush()
+        raise
 
     # 5. 校验
     output = validate_inference_result(llm_raw)
