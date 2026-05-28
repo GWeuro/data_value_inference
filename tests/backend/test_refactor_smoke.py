@@ -14,6 +14,7 @@ def test_rule_engine_loads_moved_resources():
 
     assert suggestions
     assert {suggestion.field_name for suggestion in suggestions} == {"用户ID", "订单状态", "手机号"}
+    assert all(suggestion.tag_codes for suggestion in suggestions)
 
 
 def test_workflow_loads_moved_prompt_resources():

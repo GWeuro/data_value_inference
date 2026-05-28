@@ -27,6 +27,13 @@ class Settings(BaseSettings):
     llm_temperature: float = 0.3
     llm_max_tokens: int = 2048
 
+    # Scenario plugins
+    enabled_scenarios: str = "base"
+
+    # Auth
+    secret_key: str = "super-secret-dev-key-change-in-prod"
+    signup_code: str = "engine-secret"
+
     @property
     def resolved_database_url(self) -> str:
         if self.db_host and self.db_user and self.db_password and self.db_name:

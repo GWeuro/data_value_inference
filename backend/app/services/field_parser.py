@@ -1,27 +1,16 @@
-from dataclasses import dataclass
 from typing import List
-import re
+
+from data_value_common.components.fields import FieldInfo, parse_raw_fields as common_parse_raw_fields
+from data_value_common.core.errors import CommonError
+
 from ..core.errors import APIError
 
 
-@dataclass
-class RawFieldInput:
-    name: str
-
-
-SEPARATORS = r"[\n,;；，、]"
-
-
-def parse_raw_fields(raw_input: str) -> List[RawFieldInput]:
-    parts = [p.strip() for p in re.split(SEPARATORS, raw_input) if p.strip()]
-    # 去重但保持顺序
-    seen = set()
-    fields: List[RawFieldInput] = []
-    for p in parts:
-        if p not in seen:
-            seen.add(p)
-            fields.append(RawFieldInput(name=p))
-
+def parse_raw_fields(raw_input: str) -> List[FieldInfo]:
+    try:
+        fields = common_parse_raw_fields(raw_input)
+    except CommonError as exc:
+        raise APIError(exc.code, exc.message, details=exc.details) from exc
     if not fields:
         raise APIError("FIELD_INPUT_EMPTY", "字段输入为空")
     if len(fields) < 3:

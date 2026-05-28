@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List
+from typing import Any, List
 from ..models.job import JobStatus
 
 
@@ -40,6 +40,8 @@ class InferenceOutput(BaseModel):
 class InferenceResponse(BaseModel):
     job_id: str
     status: JobStatus
+    scenario_ids: List[str]
+    plugin_trace: List[dict[str, Any]]
     metrics: InferenceMetrics
     single_field_values: List[SingleFieldValue]
     emergent_scenarios: List[EmergentScenario]

@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 
 HOST="${HOST:-0.0.0.0}"
 PORT="${PORT:-8080}"
-PYTHON_BIN="${PYTHON_BIN:-/home/gawain/anaconda3/envs/data_value_reasoning/bin/python}"
+PYTHON_BIN="${PYTHON_BIN:-/home/gawain/anaconda3/envs/data_value_inference/bin/python}"
 PID_FILE="${PID_FILE:-tmp/server.pid}"
 LOG_FILE="${LOG_FILE:-logs/server.log}"
 

@@ -27,6 +27,7 @@ class InferenceJob(Base, TimestampMixin):
     input_type: Mapped[InputType] = mapped_column(Enum(InputType), default=InputType.paste)
     raw_input: Mapped[str] = mapped_column(Text)
     goals: Mapped[str] = mapped_column(Text, default="[]")  # JSON string for dev; can migrate to JSONB in PG
+    scenario_ids: Mapped[str] = mapped_column(Text, default='["base"]')
     status: Mapped[JobStatus] = mapped_column(Enum(JobStatus), default=JobStatus.created)
     field_count: Mapped[int] = mapped_column(Integer, default=0)
     error_code: Mapped[str | None] = mapped_column(String(100), nullable=True)

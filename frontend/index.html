@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Value Inference Engine</title>
+    <!-- 使用现代无衬线字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body>
+    <div class="bg-animated"></div>
+    
+    <!-- 主界面容器 (默认隐藏，登录后展示) -->
+    <div class="glass-container hidden" id="main-app">
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+            </div>
+            <h1>Inference Engine</h1>
+            
+            <div class="user-profile hidden" id="user-profile-header">
+                <span id="header-username"></span>
+                <button id="logout-btn" class="btn icon-btn" title="退出登录">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="card create-job-card">
+                <h2>新建推理任务</h2>
+                <form id="create-job-form">
+                    <div class="input-group">
+                        <label for="job-name">任务名称</label>
+                        <input type="text" id="job-name" required placeholder="如：测试数据分析" autocomplete="off">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="job-input">原始输入 / Raw Data <span class="label-hint">(支持换行、中英文逗号、中英文分号、顿号分隔)</span></label>
+                        <textarea id="job-input" required placeholder="粘贴你需要推理的上下文或数据..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="job-goals">推理目标 / Goals <span class="label-hint">(支持换行、中英文逗号、中英文分号、顿号分隔)</span></label>
+                        <input type="text" id="job-goals" placeholder="提取核心指标, 分析数据趋势">
+                    </div>
+                    
+                    <button type="submit" class="btn primary-btn">
+                        <span>提交创建</span>
+                        <div class="spinner hidden" id="create-spinner"></div>
+                    </button>
+                </form>
+            </section>
+
+            <section class="card jobs-list-card">
+                <div class="card-header">
+                    <h2>最近任务</h2>
+                    <button id="refresh-jobs" class="btn icon-btn" title="刷新列表">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="jobs-container" class="jobs-grid">
+                    <!-- JS 动态注入 -->
+                    <div class="loading-text">加载中...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 登录/注册卡片 (默认隐藏，未登录时展示) -->
+    <div class="login-container card hidden" id="login-panel">
+        <!-- 科技感四角点缀 -->
+        <div class="tech-corner top-left"></div>
+        <div class="tech-corner top-right"></div>
+        <div class="tech-corner bottom-left"></div>
+        <div class="tech-corner bottom-right"></div>
+        
+
+        
+        <div class="hud-header">
+            <div class="hud-icon">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+            </div>
+            <h2 id="auth-title">CORE SECURITY LINK</h2>
+            <div class="hud-status">
+                <span class="status-dot pulsing"></span>
+                <span class="status-text">SECURED PROTOCOL ACTIVE</span>
+            </div>
+        </div>
+        
+        <div class="tech-tabs">
+            <button class="auth-tab active" id="tab-login">凭证登录 / PORTAL ACCESS</button>
+            <button class="auth-tab" id="tab-register">新链注册 / ESTABLISH LINK</button>
+        </div>
+
+        <form id="auth-form" class="tech-form">
+            <div class="tech-input-group">
+                <label for="auth-username">
+                    <span class="label-decor">></span> 登录账户 / ACCOUNT CREDENTIAL
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" id="auth-username" required placeholder="请输入您的操作员账户..." autocomplete="off">
+                </div>
+            </div>
+            
+            <div class="tech-input-group">
+                <label for="auth-password">
+                    <span class="label-decor">></span> 安全密钥 / SECURITY SECRET
+                </label>
+                <div class="input-wrapper">
+                    <input type="password" id="auth-password" required placeholder="请输入对应的安全解密密钥...">
+                </div>
+            </div>
+
+            <div class="tech-input-group hidden" id="signup-code-group">
+                <label for="auth-signup-code">
+                    <span class="label-decor">></span> 核心授权码 / SYSTEM INVITATION CODE
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" id="auth-signup-code" placeholder="提供超级控制链授权邀请码...">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn primary-btn tech-btn" id="auth-submit-btn">
+                <span>INITIALIZE SECURE LINK</span>
+                <div class="spinner hidden" id="auth-spinner"></div>
+            </button>
+        </form>
+        <div class="auth-error hidden" id="auth-error-msg"></div>
+
+        <!-- 赛博朋克 HUD 控制台实时数据面板 -->
+        <div class="hud-status-panel">
+            <div class="hud-grid-deco"></div>
+            <div class="hud-log-container" id="hud-log-feed">
+                <div class="hud-log-line">[05:56:12] INTEL CORE: ENGINE BUFFER LOADED</div>
+                <div class="hud-log-line">[05:56:13] PORT_MAPPING: STABLE REVERSE SHUTTLE LINK</div>
+                <div class="hud-log-line">[05:56:14] SYSTEM_CORE: STANDBY [AWAITING OPERATOR]</div>
+            </div>
+            <div class="hud-signals">
+                <div class="sig-group">
+                    <span class="sig-label">LINK STATUS</span>
+                    <span class="sig-val active">READY</span>
+                </div>
+                <div class="sig-group">
+                    <span class="sig-label">SYS CORE</span>
+                    <span class="sig-val pulsate">ONLINE</span>
+                </div>
+                <div class="sig-group">
+                    <span class="sig-label">SECURE_LEVEL</span>
+                    <span class="sig-val glow">HIGH-AES</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div id="job-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">任务详情</h2>
+            <div class="modal-body" id="modal-body" style="background: transparent; padding: 0;">
+                <!-- 详情由 JS 注入 -->
+            </div>
+            <div class="modal-footer" style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+                <button id="trigger-infer-btn" class="btn accent-btn">
+                    <span>运行推理 (Run Inference)</span>
+                    <div class="spinner hidden" id="infer-spinner"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

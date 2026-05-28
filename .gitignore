@@ -47,3 +47,6 @@ temp/
 *.db
 uploads/
 exports/
+
+# AI files
+AGENTS.md
