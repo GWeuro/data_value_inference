@@ -30,8 +30,8 @@
 import { computed } from 'vue'
 import Card from '../../components/Card.vue'
 import { demoOpportunities } from '../../data/demoProject'
-import type { DemoOpportunity } from '../../types'
-const props = defineProps<{ opportunities: DemoOpportunity[] }>()
+import type { Opportunity } from '../../types'
+const props = defineProps<{ opportunities: Opportunity[] }>()
 const opportunity = computed(() => props.opportunities[0] || demoOpportunities[0])
 const gaps = computed(() => opportunity.value.dataGaps.length ? opportunity.value.dataGaps : ['暂无缺口'])
 </script>

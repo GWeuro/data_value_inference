@@ -25,7 +25,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import Card from '../../components/Card.vue'
-import type { DemoOpportunity } from '../../types'
-const props = defineProps<{ opportunities: DemoOpportunity[], businessRole: boolean }>()
+import type { Opportunity } from '../../types'
+const props = defineProps<{ opportunities: Opportunity[], businessRole: boolean }>()
 const filteredOpportunities = computed(() => props.opportunities.filter(item => !props.businessRole || item.status === '已确认'))
 </script>

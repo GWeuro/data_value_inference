@@ -27,8 +27,8 @@
 <script setup lang="ts">
 import { inject } from 'vue'
 import Card from '../../components/Card.vue'
-import type { JobDetail, DemoField, DemoOpportunity } from '../../types'
-const props = defineProps<{ job: JobDetail | null, fields: DemoField[], runningInference: boolean }>()
+import type { JobDetail, Field, Opportunity } from '../../types'
+const props = defineProps<{ job: JobDetail | null, fields: Field[], runningInference: boolean }>()
 const emit = defineEmits<{ (e: 'run-inference'): void }>()
 const isRealProject = inject('isRealProject') as any
 function tagClass(status: string) {

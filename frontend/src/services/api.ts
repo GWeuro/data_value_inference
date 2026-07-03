@@ -72,5 +72,22 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload)
     })
+  },
+  
+  // Phase 2 mock methods for demo project
+  async getProjectContext(projectId: string): Promise<any> {
+    if (projectId === 'demo-project') {
+      const demo = await import('../data/demoProject')
+      return demo.demoProject
+    }
+    throw new Error('Not implemented for real projects yet')
+  },
+  async getFields(job: JobDetail | null): Promise<any[]> {
+    const demo = await import('../data/demoProject')
+    return demo.fieldsFromJob(job)
+  },
+  async getOpportunities(job: JobDetail | null): Promise<any[]> {
+    const demo = await import('../data/demoProject')
+    return demo.opportunitiesFromJob(job)
   }
 }

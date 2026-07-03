@@ -22,7 +22,7 @@
 import { inject } from 'vue'
 import Card from '../../components/Card.vue'
 import { demoProject, demoOpportunities } from '../../data/demoProject'
-import type { DemoOpportunity } from '../../types'
-const props = defineProps<{ opportunities: DemoOpportunity[], businessRole: boolean }>()
+import type { Opportunity } from '../../types'
+const props = defineProps<{ opportunities: Opportunity[], businessRole: boolean }>()
 const context = inject('projectContext') as any
 </script>

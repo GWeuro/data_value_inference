@@ -1,4 +1,4 @@
-import type { DemoField, DemoOpportunity, FlowStep, JobDetail, SingleFieldValue } from '../types'
+import type { Field, Opportunity, FlowStep, JobDetail, SingleFieldValue } from '../types'
 
 export const demoProject = {
   id: 'demo-project',
@@ -25,7 +25,7 @@ export const dataSources = [
   { code: 'SRC-05', name: '资源状态数据', status: '部分可用' }
 ]
 
-export const demoFields: DemoField[] = [
+export const demoFields: Field[] = [
   { name: 'subject_id', source: 'SRC-01', tag: 'IDENTITY', use: '识别业务主体', status: '已确认' },
   { name: 'event_id', source: 'SRC-02', tag: 'IDENTITY', use: '识别业务事件', status: '已确认' },
   { name: 'event_time', source: 'SRC-02', tag: 'TIME', use: '事件发生时间', status: '已确认' },
@@ -49,7 +49,7 @@ export const businessObjects = [
   { object: '结果评价', fields: 'feedback_score、cost_amount', status: '已确认' }
 ]
 
-export const demoOpportunities: DemoOpportunity[] = [
+export const demoOpportunities: Opportunity[] = [
   {
     title: '优化高优先级业务事件处理顺序',
     issue: '当前优先级主要依赖事件等级，缺少历史处理效果和资源状态的联合判断',
@@ -128,7 +128,7 @@ export const reviewRows = [
   { object: '字段标签', name: 'processing_duration', action: '确认', reviewer: '产品/知识工程师 A', time: '演示态', reason: '可作为闭环时长度量字段' }
 ]
 
-export function fieldsFromJob(job?: JobDetail | null): DemoField[] {
+export function fieldsFromJob(job?: JobDetail | null): Field[] {
   if (!job) return demoFields
   if (job.single_field_values?.length) {
     return job.single_field_values.map((field) => ({
@@ -144,7 +144,7 @@ export function fieldsFromJob(job?: JobDetail | null): DemoField[] {
   return rawFields.map((name) => ({ name, source: '真实任务输入', tag: '待推理', use: '等待字段审核', status: '候选' }))
 }
 
-export function opportunitiesFromJob(job?: JobDetail | null): DemoOpportunity[] {
+export function opportunitiesFromJob(job?: JobDetail | null): Opportunity[] {
   if (!job?.emergent_scenarios?.length) return demoOpportunities
   return job.emergent_scenarios.map((scenario) => ({
     title: scenario.scenario_name,

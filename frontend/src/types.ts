@@ -61,7 +61,7 @@ export interface CreateJobRequest {
   scenario_ids?: string[]
 }
 
-export interface DemoField {
+export interface Field {
   name: string
   source: string
   tag: string
@@ -69,7 +69,7 @@ export interface DemoField {
   status: '已确认' | '候选' | '部分可用' | '缺失'
 }
 
-export interface DemoOpportunity {
+export interface Opportunity {
   title: string
   issue: string
   action: string
@@ -86,4 +86,23 @@ export interface FlowStep {
   title: string
   path: string
   status: 'current' | 'completed' | 'available' | 'locked' | 'needs_revalidation' | 'blocked'
+}
+
+export interface Project {
+  id: string
+  name: string
+  client: string
+  industry: string
+  deliveryMode: string
+  stage: string
+  owner: string
+  role: string
+}
+
+export interface BusinessBrief {
+  goal: string
+  kpi: string
+  process: string
+  decisionFrequency: string
+  costOfError: string
 }

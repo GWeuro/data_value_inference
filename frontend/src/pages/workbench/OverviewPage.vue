@@ -40,12 +40,12 @@ import { inject } from 'vue'
 import { useRoute } from 'vue-router'
 import Card from '../../components/Card.vue'
 import { reviewRows, demoProject } from '../../data/demoProject'
-import type { JobDetail, DemoField, DemoOpportunity } from '../../types'
+import type { JobDetail, Field, Opportunity } from '../../types'
 const route = useRoute()
 const props = defineProps<{
   job: JobDetail | null
-  fields: DemoField[]
-  opportunities: DemoOpportunity[]
+  fields: Field[]
+  opportunities: Opportunity[]
   businessRole: boolean
   loading: boolean
   runningInference: boolean

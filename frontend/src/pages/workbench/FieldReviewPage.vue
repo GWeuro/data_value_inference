@@ -39,8 +39,8 @@
 import { computed } from 'vue'
 import Card from '../../components/Card.vue'
 import { singleFieldRows } from '../../data/demoProject'
-import type { JobDetail, DemoField } from '../../types'
-const props = defineProps<{ job: JobDetail | null, fields: DemoField[], loading: boolean, runningInference: boolean }>()
+import type { JobDetail, Field } from '../../types'
+const props = defineProps<{ job: JobDetail | null, fields: Field[], loading: boolean, runningInference: boolean }>()
 const emit = defineEmits<{ (e: 'run-inference'): void }>()
 const singleRows = computed(() => singleFieldRows(props.job))
 function tagClass(status: string) {

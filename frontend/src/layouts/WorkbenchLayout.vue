@@ -35,7 +35,7 @@
             <option>系统管理员</option>
           </select>
           <span class="status-pill" :class="{ warning: llmMode === 'degraded' }">LLM {{ llmMode }}</span>
-          <button class="ghost-action" @click="loadJob">刷新</button>
+          <button class="ghost-action" @click="loadData">刷新</button>
         </div>
       </header>
 
@@ -55,7 +55,7 @@
       <section v-if="error" class="error-box">
         <strong>状态聚合失败</strong>
         <span>{{ error }}</span>
-        <button class="ghost-action" @click="loadJob">重新请求</button>
+        <button class="ghost-action" @click="loadData">重新请求</button>
       </section>
 
       <RouterView
@@ -75,30 +75,38 @@
 import { computed, ref, watch, onMounted, provide } from 'vue'
 import { useRoute } from 'vue-router'
 import { api } from '../services/api'
-import type { FlowStep, JobDetail } from '../types'
-import { demoProject, fieldsFromJob, opportunitiesFromJob, flowSteps } from '../data/demoProject'
+import type { FlowStep, JobDetail, Field, Opportunity, Project } from '../types'
+import { flowSteps } from '../data/demoProject'
 
 const route = useRoute()
 const job = ref<JobDetail | null>(null)
 const loading = ref(false)
 const runningInference = ref(false)
 const error = ref('')
-const role = ref(localStorage.getItem('workbench_role') || demoProject.role)
+
+const projectContext = ref<Project | null>(null)
+const fields = ref<Field[]>([])
+const opportunities = ref<Opportunity[]>([])
+
+const role = ref(localStorage.getItem('workbench_role') || '产品/知识工程师')
 const llmMode = ref<'enabled' | 'degraded'>('enabled')
 
-const projectId = computed(() => String(route.params.id || demoProject.id))
+const projectId = computed(() => String(route.params.id || 'demo-project'))
 const pageId = computed(() => String(route.name || 'overview'))
 const pageTitle = computed(() => String(route.meta.title || '项目页面'))
-const isRealProject = computed(() => projectId.value !== demoProject.id)
+const isRealProject = computed(() => projectId.value !== 'demo-project')
 const isBusinessRole = computed(() => role.value === '商务人员')
-const context = computed(() => ({
-  ...demoProject,
-  id: projectId.value,
-  name: job.value?.name || demoProject.name,
-  stage: job.value?.status === 'succeeded' ? 'cards_confirmed' : demoProject.stage
-}))
-const fields = computed(() => fieldsFromJob(job.value))
-const opportunities = computed(() => opportunitiesFromJob(job.value))
+
+const context = computed(() => {
+  if (!projectContext.value) return {} as any
+  return {
+    ...projectContext.value,
+    id: projectId.value,
+    name: job.value?.name || projectContext.value.name,
+    stage: job.value?.status === 'succeeded' ? 'cards_confirmed' : projectContext.value.stage
+  }
+})
+
 const flow = computed<FlowStep[]>(() => flowSteps.map((step) => ({
   ...step,
   path: `/projects/${projectId.value}/${step.id}`,
@@ -106,25 +114,32 @@ const flow = computed<FlowStep[]>(() => flowSteps.map((step) => ({
 })))
 
 watch(role, (value) => localStorage.setItem('workbench_role', value))
-watch(() => route.fullPath, loadJob)
+watch(() => route.fullPath, loadData)
 
-// Provide context to child pages if needed
 provide('projectContext', context)
 provide('isRealProject', isRealProject)
 provide('llmMode', llmMode)
 
-async function loadJob() {
-  if (!isRealProject.value) {
-    job.value = null
-    error.value = ''
-    return
-  }
+async function loadData() {
   loading.value = true
   error.value = ''
   try {
-    job.value = await api.getJob(projectId.value)
+    // 1. Fetch project context
+    projectContext.value = await api.getProjectContext(projectId.value)
+    
+    // 2. Fetch real job if real project
+    if (isRealProject.value) {
+      job.value = await api.getJob(projectId.value)
+    } else {
+      job.value = null
+    }
+
+    // 3. Fetch fields and opportunities (API mocks use job to decide)
+    fields.value = await api.getFields(job.value)
+    opportunities.value = await api.getOpportunities(job.value)
+    
   } catch (err) {
-    error.value = err instanceof Error ? err.message : '项目状态加载失败'
+    error.value = err instanceof Error ? err.message : '状态加载失败'
   } finally {
     loading.value = false
   }
@@ -139,7 +154,7 @@ async function runInference() {
   error.value = ''
   try {
     await api.inferJob(projectId.value)
-    await loadJob()
+    await loadData()
   } catch (err) {
     error.value = err instanceof Error ? err.message : '推理执行失败'
   } finally {
@@ -147,5 +162,5 @@ async function runInference() {
   }
 }
 
-onMounted(loadJob)
+onMounted(loadData)
 </script>
