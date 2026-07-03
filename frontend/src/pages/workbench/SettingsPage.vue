@@ -7,8 +7,8 @@
           <tbody>
             <tr><td>认证接口</td><td>已接入</td></tr>
             <tr><td>Jobs 接口</td><td>已接入</td></tr>
-            <tr><td>Review 写入</td><td>占位接口</td></tr>
-            <tr><td>Project/Gate 模型</td><td>待接入</td></tr>
+            <tr><td>Review 写入</td><td>已接入</td></tr>
+            <tr><td>Project/Gate 模型</td><td>已接入</td></tr>
             <tr><td>LLM 降级演示</td><td>{{ llmMode }}</td></tr>
           </tbody>
         </table>
