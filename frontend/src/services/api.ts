@@ -128,5 +128,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload)
     })
+  },
+  async getDataGaps(projectId: string): Promise<any[]> {
+    return request<any[]>(`/projects/${projectId}/data-gaps`)
+  },
+  async getValuationVariables(projectId: string): Promise<any[]> {
+    return request<any[]>(`/projects/${projectId}/valuation-variables`)
   }
 }

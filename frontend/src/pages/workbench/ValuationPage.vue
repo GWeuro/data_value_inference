@@ -16,6 +16,17 @@
   </div>
 </template>
 <script setup lang="ts">
+import { inject, ref, onMounted } from 'vue'
 import Card from '../../components/Card.vue'
-import { valueVariables } from '../../data/demoProject'
+import { api } from '../../services/api'
+
+const projectContext = inject('projectContext') as any
+const valueVariables = ref<any[]>([])
+
+async function loadData() {
+  if (!projectContext.value?.id) return
+  valueVariables.value = await api.getValuationVariables(projectContext.value.id)
+}
+
+onMounted(loadData)
 </script>

@@ -20,11 +20,23 @@
   </div>
 </template>
 <script setup lang="ts">
+import { inject, ref, onMounted } from 'vue'
 import Card from '../../components/Card.vue'
-import { dataGaps } from '../../data/demoProject'
+import { api } from '../../services/api'
+
+const projectContext = inject('projectContext') as any
+const dataGaps = ref<any[]>([])
+
+async function loadData() {
+  if (!projectContext.value?.id) return
+  dataGaps.value = await api.getDataGaps(projectContext.value.id)
+}
+
 function tagClass(status: string) {
   if (['缺失', 'missing'].includes(status)) return 'danger'
   if (['部分可用', 'partial'].includes(status)) return 'warning'
   return ''
 }
+
+onMounted(loadData)
 </script>
