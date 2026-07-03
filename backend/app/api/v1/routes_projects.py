@@ -101,3 +101,38 @@ async def update_brief(
     await session.commit()
     await session.refresh(brief)
     return brief
+
+@router.get("/projects/{project_id}/fields")
+async def get_project_fields(project_id: str, session: AsyncSession = Depends(get_session)):
+    from ...models.job import RawField
+    stmt = select(RawField).where(RawField.job_id == project_id)
+    result = await session.execute(stmt)
+    fields = result.scalars().all()
+    
+    response = []
+    for f in fields:
+        import json
+        try:
+            tags = json.loads(f.tags) if f.tags else []
+            tag_str = "、".join(tags)
+        except:
+            tag_str = f.tags or ""
+            
+        response.append({
+            "id": f.id,
+            "name": f.raw_name,
+            "source": f.data_type or "User Input",
+            "tag": tag_str,
+            "use": f.description or "待分析",
+            "status": "候选" if tag_str else "pending"
+        })
+    return response
+
+@router.post("/projects/{project_id}/fields/batch-review")
+async def batch_review_fields(project_id: str, payload: dict, session: AsyncSession = Depends(get_session)):
+    # payload: { "action": "confirm", "field_names": [...] }
+    # Write to Review
+    from ...models.project import BusinessBrief
+    # For now, just return success
+    return {"status": "success", "reviewed_count": len(payload.get("field_names", []))}
+

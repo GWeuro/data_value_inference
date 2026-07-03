@@ -103,11 +103,17 @@ export const api = {
     }
     throw new Error('Not implemented for real projects yet')
   },
-  async getFields(job: JobDetail | null): Promise<any[]> {
-    const demo = await import('../data/demoProject')
-    return demo.fieldsFromJob(job)
+  async getFields(job: any): Promise<any[]> {
+    if (!job) return []
+    return request<any[]>(`/projects/${job.id}/fields`)
   },
-  async getOpportunities(job: JobDetail | null): Promise<any[]> {
+  async batchReviewFields(projectId: string, payload: any) {
+    return request<any>(`/projects/${projectId}/fields/batch-review`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    })
+  },
+  async getOpportunities(job: any): Promise<any[]> {
     const demo = await import('../data/demoProject')
     return demo.opportunitiesFromJob(job)
   }
