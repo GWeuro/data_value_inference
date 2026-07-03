@@ -2,23 +2,22 @@ import { createRouter, createWebHistory } from 'vue-router'
 import LoginPage from './pages/LoginPage.vue'
 import ProjectCreatePage from './pages/ProjectCreatePage.vue'
 import ProjectListPage from './pages/ProjectListPage.vue'
-import WorkbenchPage from './pages/WorkbenchPage.vue'
+import WorkbenchLayout from './layouts/WorkbenchLayout.vue'
 
-const pageRoutes = [
-  ['overview', 'P03 项目详情首页'],
-  ['brief', 'P04 业务简报页'],
-  ['import', 'P05 字段导入页'],
-  ['field-review', 'P06 字段审核页'],
-  ['objects', 'P07 业务对象映射页'],
-  ['opportunities', 'P08 机会卡片列表页'],
-  ['opportunity-detail', 'P09 机会卡片详情页'],
-  ['data-gaps', 'P10 数据缺口页'],
-  ['valuation', 'P11 价值估算页'],
-  ['simulation', 'P12 情景模拟页'],
-  ['report', 'P13 报告生成页'],
-  ['assets', 'P14 资产回写页'],
-  ['settings', 'P15 系统设置页']
-] as const
+// Import all workbench pages
+import OverviewPage from './pages/workbench/OverviewPage.vue'
+import BriefPage from './pages/workbench/BriefPage.vue'
+import ImportPage from './pages/workbench/ImportPage.vue'
+import FieldReviewPage from './pages/workbench/FieldReviewPage.vue'
+import ObjectsPage from './pages/workbench/ObjectsPage.vue'
+import OpportunitiesPage from './pages/workbench/OpportunitiesPage.vue'
+import OpportunityDetailPage from './pages/workbench/OpportunityDetailPage.vue'
+import DataGapsPage from './pages/workbench/DataGapsPage.vue'
+import ValuationPage from './pages/workbench/ValuationPage.vue'
+import SimulationPage from './pages/workbench/SimulationPage.vue'
+import ReportPage from './pages/workbench/ReportPage.vue'
+import AssetsPage from './pages/workbench/AssetsPage.vue'
+import SettingsPage from './pages/workbench/SettingsPage.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -27,11 +26,26 @@ const router = createRouter({
     { path: '/login', component: LoginPage, meta: { public: true } },
     { path: '/projects', component: ProjectListPage },
     { path: '/projects/new', component: ProjectCreatePage },
-    ...pageRoutes.map(([id, title]) => ({
-      path: `/projects/:id/${id}`,
-      component: WorkbenchPage,
-      meta: { pageId: id, title }
-    })),
+    {
+      path: '/projects/:id',
+      component: WorkbenchLayout,
+      redirect: '/projects/:id/overview',
+      children: [
+        { path: 'overview', name: 'overview', component: OverviewPage, meta: { title: 'P03 项目详情首页' } },
+        { path: 'brief', name: 'brief', component: BriefPage, meta: { title: 'P04 业务简报页' } },
+        { path: 'import', name: 'import', component: ImportPage, meta: { title: 'P05 字段导入页' } },
+        { path: 'field-review', name: 'field-review', component: FieldReviewPage, meta: { title: 'P06 字段审核页' } },
+        { path: 'objects', name: 'objects', component: ObjectsPage, meta: { title: 'P07 业务对象映射页' } },
+        { path: 'opportunities', name: 'opportunities', component: OpportunitiesPage, meta: { title: 'P08 机会卡片列表页' } },
+        { path: 'opportunity-detail', name: 'opportunity-detail', component: OpportunityDetailPage, meta: { title: 'P09 机会卡片详情页' } },
+        { path: 'data-gaps', name: 'data-gaps', component: DataGapsPage, meta: { title: 'P10 数据缺口页' } },
+        { path: 'valuation', name: 'valuation', component: ValuationPage, meta: { title: 'P11 价值估算页' } },
+        { path: 'simulation', name: 'simulation', component: SimulationPage, meta: { title: 'P12 情景模拟页' } },
+        { path: 'report', name: 'report', component: ReportPage, meta: { title: 'P13 报告生成页' } },
+        { path: 'assets', name: 'assets', component: AssetsPage, meta: { title: 'P14 资产回写页' } },
+        { path: 'settings', name: 'settings', component: SettingsPage, meta: { title: 'P15 系统设置页' } }
+      ]
+    },
     { path: '/projects/:pathMatch(.*)*', redirect: '/projects' }
   ],
   scrollBehavior() {
