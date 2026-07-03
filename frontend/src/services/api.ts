@@ -114,7 +114,19 @@ export const api = {
     })
   },
   async getOpportunities(job: any): Promise<any[]> {
-    const demo = await import('../data/demoProject')
-    return demo.opportunitiesFromJob(job)
+    if (!job) return []
+    return request<any[]>(`/projects/${job.id}/opportunities`)
+  },
+  async generateOpportunities(projectId: string) {
+    return request<any>(`/projects/${projectId}/opportunities/generate`, { method: 'POST' })
+  },
+  async getOpportunity(projectId: string, opportunityId: string) {
+    return request<any>(`/projects/${projectId}/opportunities/${opportunityId}`)
+  },
+  async batchReviewOpportunities(projectId: string, payload: any) {
+    return request<any>(`/projects/${projectId}/opportunities/batch-review`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    })
   }
 }

@@ -1,5 +1,5 @@
 <template>
-  <div class="page-grid">
+  <div class="page-grid" v-if="opportunity">
     <Card :title="opportunity.title" muted="P09 机会卡片详情">
       <div class="table-wrap">
         <table>
@@ -25,13 +25,30 @@
       </div>
     </Card>
   </div>
+  <div v-else class="empty-state">加载中或无可用卡片...</div>
 </template>
 <script setup lang="ts">
-import { computed } from 'vue'
+import { inject, ref, computed, onMounted } from 'vue'
 import Card from '../../components/Card.vue'
+import { api } from '../../services/api'
 import { demoOpportunities } from '../../data/demoProject'
 import type { Opportunity } from '../../types'
-const props = defineProps<{ opportunities: Opportunity[] }>()
-const opportunity = computed(() => props.opportunities[0] || demoOpportunities[0])
-const gaps = computed(() => opportunity.value.dataGaps.length ? opportunity.value.dataGaps : ['暂无缺口'])
+
+const projectContext = inject('projectContext') as any
+const opportunity = ref<any>(null)
+
+const gaps = computed(() => {
+  if (!opportunity.value) return ['暂无缺口']
+  return opportunity.value.dataGaps?.length ? opportunity.value.dataGaps : ['暂无缺口']
+})
+
+async function loadData() {
+  if (!projectContext.value?.id) return
+  const opps = await api.getOpportunities(projectContext.value)
+  // Display the first confirmed one, or fallback to first one
+  const confirmed = opps.filter((o: any) => o.status === 'confirmed')
+  opportunity.value = confirmed.length > 0 ? confirmed[0] : opps[0]
+}
+
+onMounted(loadData)
 </script>
