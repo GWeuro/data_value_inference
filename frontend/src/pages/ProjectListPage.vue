@@ -35,16 +35,16 @@
         <p class="muted">这些任务来自后端 jobs 接口，可用于 P05/P06 的字段导入与审核。</p>
         <div v-if="loading" class="empty-state">正在加载任务...</div>
         <div v-else-if="error" class="error-box">{{ error }}</div>
-        <div v-else-if="jobs.length === 0" class="empty-state">暂无真实任务，先创建一个字段推理任务。</div>
+        <div v-else-if="projects.length === 0" class="empty-state">暂无真实任务，先创建一个字段推理任务。</div>
         <div v-else class="list-stack">
-          <div v-for="job in jobs" :key="job.id" class="list-row">
+          <div v-for="proj in projects" :key="proj.id" class="list-row">
             <div>
-              <strong>{{ job.name }}</strong>
-              <span>{{ job.field_count }} 个字段 · {{ formatDate(job.created_at) }}</span>
+              <strong>{{ proj.name }}</strong>
+              <span>{{ proj.client_name }} · {{ proj.industry }} · {{ formatDate(proj.created_at) }}</span>
             </div>
             <div class="row-actions">
-              <span class="status-pill">{{ job.status }}</span>
-              <RouterLink class="text-link" :to="`/projects/${job.id}/overview`">进入</RouterLink>
+              <span class="status-pill">{{ proj.stage }}</span>
+              <RouterLink class="text-link" :to="`/projects/${proj.id}/overview`">进入</RouterLink>
             </div>
           </div>
         </div>
@@ -61,7 +61,7 @@ import { demoProject } from '../data/demoProject'
 import type { JobSummary } from '../types'
 
 const router = useRouter()
-const jobs = ref<JobSummary[]>([])
+const projects = ref<any[]>([])
 const loading = ref(false)
 const error = ref('')
 
@@ -73,7 +73,7 @@ async function refresh() {
   loading.value = true
   error.value = ''
   try {
-    jobs.value = (await api.listJobs()).items
+    projects.value = (await api.listProjects()).items
   } catch (err) {
     error.value = err instanceof Error ? err.message : '任务加载失败'
   } finally {

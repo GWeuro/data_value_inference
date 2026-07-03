@@ -67,6 +67,27 @@ export const api = {
   deleteJob(jobId: string) {
     return request<void>(`/jobs/${jobId}`, { method: 'DELETE' })
   },
+  listProjects() {
+    return request<any>('/projects?page=1&page_size=50')
+  },
+  createProject(payload: any) {
+    return request<any>('/projects', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    })
+  },
+  getProject(projectId: string) {
+    return request<any>(`/projects/${projectId}`)
+  },
+  getBrief(projectId: string) {
+    return request<any>(`/projects/${projectId}/brief`)
+  },
+  updateBrief(projectId: string, payload: any) {
+    return request<any>(`/projects/${projectId}/brief`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    })
+  },
   createReview(payload: Record<string, unknown>) {
     return request<{ status: string; knowledge_updated: boolean }>('/reviews', {
       method: 'POST',

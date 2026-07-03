@@ -5,12 +5,13 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .core.config import settings
-from .api.v1 import routes_health, routes_jobs, routes_reviews, routes_auth, routes_fields
+from .api.v1 import routes_health, routes_jobs, routes_reviews, routes_auth, routes_fields, routes_projects
 from .db.session import Base, engine
 # Import models to ensure they are registered on the Base metadata
 from .models.job import InferenceJob, RawField
 from .models.llm import InferenceResult
 from .models.user import User
+from .models.project import Project, BusinessBrief
 
 app = FastAPI(title="Data Value Inference Engine", version="0.1.0")
 
@@ -35,6 +36,7 @@ app.include_router(routes_auth.router, prefix="/api/v1")
 app.include_router(routes_jobs.router, prefix="/api/v1")
 app.include_router(routes_reviews.router, prefix="/api/v1")
 app.include_router(routes_fields.router, prefix="/api/v1")
+app.include_router(routes_projects.router, prefix="/api/v1")
 
 frontend_path = Path(__file__).resolve().parents[2] / "frontend"
 frontend_dist_path = frontend_path / "dist"

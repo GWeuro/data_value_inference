@@ -56,8 +56,15 @@ async function submit() {
   error.value = ''
   try {
     const goals = goalsInput.value.split(/[\n,;；，、]/).map((item) => item.trim()).filter(Boolean)
-    const response = await api.createJob({ name: name.value, raw_input: rawInput.value, goals, scenario_ids: ['base'] })
-    router.push(`/projects/${response.job_id}/import`)
+    const response = await api.createProject({ 
+      name: name.value, 
+      client_name: '测试客户',
+      industry: '金融',
+      delivery_mode: 'standard',
+      raw_input: rawInput.value, 
+      goals 
+    })
+    router.push(`/projects/${response.id}/import`)
   } catch (err) {
     error.value = err instanceof Error ? err.message : '创建失败'
   } finally {
