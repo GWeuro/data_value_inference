@@ -134,5 +134,11 @@ export const api = {
   },
   async getValuationVariables(projectId: string): Promise<any[]> {
     return request<any[]>(`/projects/${projectId}/valuation-variables`)
+  },
+  async getReports(projectId: string): Promise<any[]> {
+    return request<any[]>(`/projects/${projectId}/reports`)
+  },
+  async generateReport(projectId: string): Promise<any> {
+    return request<any>(`/projects/${projectId}/reports/generate`, { method: 'POST' })
   }
 }

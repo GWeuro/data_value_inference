@@ -1,15 +1,15 @@
 <template>
   <div class="page-grid">
     <Card title="报告生成" muted="P13 客户版只能包含已确认内容">
-      <div class="report-preview">
-        <h3>{{ context?.name }} 诊断摘要</h3>
-        <p>{{ demoProject.goal }}</p>
-        <p>确认机会：{{ opportunities[0]?.title || demoOpportunities[0].title }}</p>
-        <p>价值区间：8,000 - 94,500 CNY/年，非收益承诺。</p>
+      <div v-if="loading" class="empty-state">加载中...</div>
+      <div v-else-if="reports.length === 0" class="empty-state">暂无报告</div>
+      <div v-else class="report-preview">
+        <h3>{{ reports[0].title }}</h3>
+        <p style="white-space: pre-wrap;">{{ reports[0].content }}</p>
       </div>
-      <div class="action-row">
-        <button class="primary-action">生成客户版报告</button>
-        <button class="ghost-action">导出 Excel 附件</button>
+      <div class="action-row" style="margin-top: 1rem;">
+        <button class="primary-action" @click="generateReport" :disabled="loading">生成客户版报告</button>
+        <button class="ghost-action" :disabled="reports.length === 0">导出 Excel 附件</button>
       </div>
     </Card>
     <Card title="过滤规则" :muted="businessRole ? '当前为商务可见内容' : '内部可见'">
@@ -19,10 +19,29 @@
   </div>
 </template>
 <script setup lang="ts">
-import { inject } from 'vue'
+import { inject, ref, onMounted } from 'vue'
 import Card from '../../components/Card.vue'
-import { demoProject, demoOpportunities } from '../../data/demoProject'
+import { api } from '../../services/api'
 import type { Opportunity } from '../../types'
+
 const props = defineProps<{ opportunities: Opportunity[], businessRole: boolean }>()
-const context = inject('projectContext') as any
+const projectContext = inject('projectContext') as any
+const reports = ref<any[]>([])
+const loading = ref(false)
+
+async function loadData() {
+  if (!projectContext.value?.id) return
+  loading.value = true
+  reports.value = await api.getReports(projectContext.value.id)
+  loading.value = false
+}
+
+async function generateReport() {
+  if (!projectContext.value?.id) return
+  loading.value = true
+  await api.generateReport(projectContext.value.id)
+  await loadData()
+}
+
+onMounted(loadData)
 </script>
