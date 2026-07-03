@@ -48,5 +48,7 @@ class RawField(Base):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     data_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
     position_index: Mapped[int] = mapped_column(Integer, default=0)
+    tags: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tag_evidence: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     job: Mapped[InferenceJob] = relationship(back_populates="raw_fields")

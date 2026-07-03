@@ -12,6 +12,9 @@
 【历史确认案例】
 {{historical_confirmed_cases_json}}
 
+【数据结构化特征 (LimiX Extract)】
+{{limix_features_json}}
+
 请完成以下任务：
 1. 为每个字段生成标准化理解、价值标签、单字段潜在用途、置信度和推理依据，每项用短句。
 2. 找出 1 到 2 个多字段组合涌现场景。

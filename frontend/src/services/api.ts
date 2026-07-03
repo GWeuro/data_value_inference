@@ -1,0 +1,76 @@
+import type { AuthResponse, CreateJobRequest, JobDetail, JobListResponse } from '../types'
+
+const API_BASE = '/api/v1'
+
+export class ApiError extends Error {
+  status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
+
+function token() {
+  return localStorage.getItem('auth_token')
+}
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const headers = new Headers(options.headers)
+  if (!headers.has('Content-Type') && options.body) headers.set('Content-Type', 'application/json')
+  const authToken = token()
+  if (authToken) headers.set('Authorization', `Bearer ${authToken}`)
+
+  const response = await fetch(`${API_BASE}${path}`, { ...options, headers })
+  if (response.status === 204) return undefined as T
+
+  const payload = await response.json().catch(() => null)
+  if (!response.ok) {
+    const detail = payload?.detail
+    const message = detail?.message || detail || payload?.message || '请求失败'
+    throw new ApiError(message, response.status)
+  }
+  return payload as T
+}
+
+export const api = {
+  login(username: string, password: string) {
+    return request<AuthResponse>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password })
+    })
+  },
+  register(username: string, password: string, signup_code: string) {
+    return request<AuthResponse>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ username, password, signup_code })
+    })
+  },
+  me() {
+    return request<{ id: string; username: string; is_active: boolean }>('/auth/me')
+  },
+  listJobs() {
+    return request<JobListResponse>('/jobs?page=1&page_size=50')
+  },
+  createJob(payload: CreateJobRequest) {
+    return request<{ job_id: string; status: string }>('/jobs', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    })
+  },
+  getJob(jobId: string) {
+    return request<JobDetail>(`/jobs/${jobId}`)
+  },
+  inferJob(jobId: string) {
+    return request<JobDetail>(`/jobs/${jobId}/infer`, { method: 'POST' })
+  },
+  deleteJob(jobId: string) {
+    return request<void>(`/jobs/${jobId}`, { method: 'DELETE' })
+  },
+  createReview(payload: Record<string, unknown>) {
+    return request<{ status: string; knowledge_updated: boolean }>('/reviews', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    })
+  }
+}

@@ -1,14 +1,21 @@
-# 前端占位说明
+# 数据价值诊断工作台前端
 
-本目录预留给 Vue 3 + TypeScript + Vite 实现的数据工作台前端。
+Vue 3 + TypeScript + Vite implementation for the 15-page prototype workbench.
 
-在 MVP 阶段，建议先使用 Postman / curl 直接调用后端接口：
+## Development
 
-- `POST /api/v1/jobs` 创建任务
-- `POST /api/v1/jobs/{job_id}/infer` 运行推理
-- `GET  /api/v1/jobs/{job_id}` 查看任务详情
+```bash
+npm install
+npm run dev
+```
 
-后续接入前端时，可按技术实现方案文档中的结构创建：
+Vite proxies `/api/v1` to `http://localhost:8080`.
 
-- `src/api/jobs.ts` 封装上述接口
-- `EmergenceWorkbench.vue` 页面中提供字段输入与结果展示。
+## Build
+
+```bash
+npm run typecheck
+npm run build
+```
+
+The FastAPI app serves `frontend/dist` when it exists and falls back to the source `frontend/index.html` during local development.

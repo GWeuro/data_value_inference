@@ -1,0 +1,89 @@
+export type JobStatus = 'pending' | 'running' | 'succeeded' | 'failed'
+
+export interface AuthResponse {
+  access_token: string
+  token_type: string
+  username: string
+}
+
+export interface JobSummary {
+  id: string
+  name: string
+  status: JobStatus
+  field_count: number
+  created_at: string
+}
+
+export interface JobListResponse {
+  items: JobSummary[]
+  total: number
+  page: number
+  page_size: number
+}
+
+export interface SingleFieldValue {
+  raw_field: string
+  normalized_meaning: string
+  value_tags: string[]
+  potential_use: string
+  confidence: number
+  reasoning: string
+}
+
+export interface EmergentScenario {
+  fields: string[]
+  scenario_name: string
+  business_goals: string[]
+  logic: string
+  outputs: string[]
+  confidence: number
+  why_combination_matters: string
+  data_gaps: string[]
+}
+
+export interface JobDetail extends JobSummary {
+  raw_input: string
+  goals: string[]
+  scenario_ids: string[]
+  error_code?: string | null
+  error_message?: string | null
+  single_field_values?: SingleFieldValue[] | null
+  emergent_scenarios?: EmergentScenario[] | null
+  value_summary?: string | null
+  project_entry_points?: string[] | null
+}
+
+export interface CreateJobRequest {
+  name: string
+  input_type?: string
+  raw_input: string
+  goals: string[]
+  scenario_ids?: string[]
+}
+
+export interface DemoField {
+  name: string
+  source: string
+  tag: string
+  use: string
+  status: '已确认' | '候选' | '部分可用' | '缺失'
+}
+
+export interface DemoOpportunity {
+  title: string
+  issue: string
+  action: string
+  kpi: string
+  valueType: string
+  status: string
+  fields: string[]
+  dataGaps: string[]
+}
+
+export interface FlowStep {
+  id: string
+  page: string
+  title: string
+  path: string
+  status: 'current' | 'completed' | 'available' | 'locked' | 'needs_revalidation' | 'blocked'
+}

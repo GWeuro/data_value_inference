@@ -1,10 +1,11 @@
-import os
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .core.config import settings
-from .api.v1 import routes_health, routes_jobs, routes_reviews, routes_auth
+from .api.v1 import routes_health, routes_jobs, routes_reviews, routes_auth, routes_fields
 from .db.session import Base, engine
 # Import models to ensure they are registered on the Base metadata
 from .models.job import InferenceJob, RawField
@@ -33,8 +34,28 @@ app.include_router(routes_health.router, prefix="/api/v1")
 app.include_router(routes_auth.router, prefix="/api/v1")
 app.include_router(routes_jobs.router, prefix="/api/v1")
 app.include_router(routes_reviews.router, prefix="/api/v1")
+app.include_router(routes_fields.router, prefix="/api/v1")
 
-# Mount frontend directory to the root
-frontend_path = os.path.join(os.path.dirname(__file__), "../../frontend")
-app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
+frontend_path = Path(__file__).resolve().parents[2] / "frontend"
+frontend_dist_path = frontend_path / "dist"
+frontend_root = frontend_dist_path if frontend_dist_path.exists() else frontend_path
 
+assets_path = frontend_root / "assets"
+if assets_path.exists():
+    app.mount("/assets", StaticFiles(directory=assets_path), name="frontend-assets")
+
+
+@app.get("/favicon.png", include_in_schema=False)
+async def favicon():
+    favicon_path = frontend_root / "favicon.png"
+    if favicon_path.exists():
+        return FileResponse(favicon_path)
+    return FileResponse(frontend_path / "favicon.png")
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+async def serve_frontend(full_path: str):
+    requested_path = frontend_root / full_path
+    if requested_path.is_file():
+        return FileResponse(requested_path)
+    return FileResponse(frontend_root / "index.html")

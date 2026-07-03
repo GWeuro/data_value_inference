@@ -6,7 +6,8 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.core.errors import APIError
 from app.models.base import Base
-from app.models.job import InferenceJob, JobStatus
+from sqlalchemy import select
+from app.models.job import InferenceJob, JobStatus, RawField
 from app.models.llm import InferenceResult
 from app.workflows.inference_workflow import run_inference
 
@@ -76,5 +77,14 @@ async def test_run_inference_returns_base_scenario_trace():
         assert response.plugin_trace
         assert response.plugin_trace[0]["scenario_id"] == "base"
         assert response.plugin_trace[0]["tag_rule_count"] > 0
+
+        # Verify RawField tags were populated
+        stmt = select(RawField).where(RawField.job_id == job_id)
+        result = await session.execute(stmt)
+        fields = result.scalars().all()
+        assert len(fields) == 4
+        for field in fields:
+            assert field.tags is not None
+            assert field.tag_evidence is not None
 
     await engine.dispose()

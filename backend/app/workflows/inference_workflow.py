@@ -9,13 +9,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..models.job import JobStatus
 from ..repositories.inference_results import replace_inference_results
 from ..repositories.jobs import get_job_by_id
-from ..repositories.raw_fields import replace_raw_fields
+from ..repositories.raw_fields import replace_raw_fields, update_raw_fields_tags
 from ..schemas.inference import InferenceResponse, InferenceMetrics
 from ..services.field_parser import parse_raw_fields
 from ..services.rule_engine import suggest_tags, suggest_combinations
 from ..services.scenario_loader import load_scenario_context
 from ..services.llm_gateway import PromptPayload, complete_json
 from ..services.result_validator import validate_inference_result
+from ..services.limix_adapter import extract_structural_features
 from ..core.errors import APIError
 
 
@@ -94,7 +95,15 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
             raw_fields=raw_fields_payload,
             rule_candidates=rule_candidates,
             historical_confirmed_cases=[],
+            limix_features=None,
         )
+
+        # 3.5. 尝试调用 LimiX 抽取数据层面的结构化特征 (Mock for now, checking logic if enabled)
+        # In a real scenario, this flag could come from job or global config
+        # We will always try to extract it for this evaluation branch
+        limix_features = await extract_structural_features(job.raw_input)
+        if limix_features:
+            payload.limix_features = limix_features
 
         common_prompt = "\n\n".join(fragment.content for fragment in scenario_context.prompt_fragments)
         system_prompt = _load_prompt("emergence_v1.md")
@@ -131,6 +140,7 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
     total_conf += sum(scenario.confidence for scenario in output.emergent_scenarios)
 
     await replace_inference_results(session, job.id, output)
+    await update_raw_fields_tags(session, job.id, output.single_field_values)
 
     duration_ms = int((time.time() - start) * 1000)
     job.duration_ms = duration_ms
