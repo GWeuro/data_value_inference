@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Header, HTTPException, status
+from fastapi import APIRouter, Depends, Header, HTTPException, status, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -18,6 +18,7 @@ router = APIRouter(tags=["auth"])
 
 
 async def get_current_user(
+    request: Request,
     authorization: str | None = Header(None),
     session: AsyncSession = Depends(get_session)
 ) -> User:
@@ -55,6 +56,9 @@ async def get_current_user(
             detail="User account is deactivated",
             headers={"WWW-Authenticate": "Bearer"},
         )
+
+    # Set user_id in request state for logging middleware
+    request.state.user_id = str(user.id)
 
     return user
 

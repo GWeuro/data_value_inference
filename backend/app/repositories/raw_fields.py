@@ -1,6 +1,5 @@
 from sqlalchemy import update, delete
 from sqlalchemy.ext.asyncio import AsyncSession
-import json
 
 from ..models.job import RawField
 from ..schemas.inference import SingleFieldValue
@@ -18,7 +17,7 @@ async def update_raw_fields_tags(session: AsyncSession, job_id: str, field_value
             .where(RawField.job_id == job_id, RawField.raw_name == field_val.raw_field)
             .values(
                 tags=field_val.value_tags if field_val.value_tags else [],
-                tag_evidence=field_val.reasoning
+                tag_evidence={"reasoning": field_val.reasoning}
             )
         )
         await session.execute(stmt)

@@ -26,65 +26,65 @@ def upgrade() -> None:
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=False,
-               postgresql_using='current_data_sources::json')
+               postgresql_using="NULLIF(current_data_sources, '')::json")
         batch_op.alter_column('contacts',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=False,
-               postgresql_using='contacts::json')
+               postgresql_using="NULLIF(contacts, '')::json")
 
     with op.batch_alter_table('inference_jobs', schema=None) as batch_op:
         batch_op.alter_column('goals',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=False,
-               postgresql_using='goals::json')
+               postgresql_using="NULLIF(goals, '')::json")
         batch_op.alter_column('scenario_ids',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=False,
-               postgresql_using='scenario_ids::json')
+               postgresql_using="NULLIF(scenario_ids, '')::json")
 
     with op.batch_alter_table('inference_results', schema=None) as batch_op:
         batch_op.alter_column('payload_json',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=False,
-               postgresql_using='payload_json::json')
+               postgresql_using="NULLIF(payload_json, '')::json")
 
     with op.batch_alter_table('opportunity_cards', schema=None) as batch_op:
         batch_op.alter_column('value_types',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=False,
-               postgresql_using='value_types::json')
+               postgresql_using="NULLIF(value_types, '')::json")
         batch_op.alter_column('referenced_fields',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=False,
-               postgresql_using='referenced_fields::json')
+               postgresql_using="NULLIF(referenced_fields, '')::json")
         batch_op.alter_column('referenced_objects',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=False,
-               postgresql_using='referenced_objects::json')
+               postgresql_using="NULLIF(referenced_objects, '')::json")
         batch_op.alter_column('data_gaps',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=False,
-               postgresql_using='data_gaps::json')
+               postgresql_using="NULLIF(data_gaps, '')::json")
 
     with op.batch_alter_table('raw_fields', schema=None) as batch_op:
         batch_op.alter_column('tags',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=True,
-               postgresql_using='tags::json')
+               postgresql_using="NULLIF(tags, '')::json")
         batch_op.alter_column('tag_evidence',
                existing_type=sa.TEXT(),
                type_=sa.JSON(),
                existing_nullable=True,
-               postgresql_using='tag_evidence::json')
+               postgresql_using="CASE WHEN NULLIF(tag_evidence, '') IS NULL THEN NULL ELSE json_build_object('note', tag_evidence) END")
 
     # ### end Alembic commands ###
 

@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     app_name: str = "Data Value Inference Engine"
     env: str = "dev"
 
-    # DB: default sqlite for dev, can be overridden to Postgres
+    # DB: default sqlite for dev. A complete DB_* set takes precedence over DATABASE_URL.
     database_url: str = "sqlite+aiosqlite:///./dev.db"
     db_host: str | None = None
     db_port: int = 5432
@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     @property
     def resolved_database_url(self) -> str:
         if self.db_host and self.db_user and self.db_password and self.db_name:
-            return str(
+            return (
                 URL.create(
                     "postgresql+asyncpg",
                     username=self.db_user,
@@ -62,7 +62,7 @@ class Settings(BaseSettings):
                     host=self.db_host,
                     port=self.db_port,
                     database=self.db_name,
-                )
+                ).render_as_string(hide_password=False)
             )
         return self.database_url
 
