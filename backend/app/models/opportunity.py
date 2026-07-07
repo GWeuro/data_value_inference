@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, Integer, Float, ForeignKey, Text
+from sqlalchemy import String, Integer, Float, ForeignKey, Text, JSON
 from .base import Base, TimestampMixin, uuid_pk
 
 class BusinessObject(Base, TimestampMixin):
@@ -21,10 +21,10 @@ class OpportunityCard(Base, TimestampMixin):
     current_decision: Mapped[str] = mapped_column(Text, default="")
     business_action: Mapped[str] = mapped_column(Text, default="")
     target_kpi: Mapped[str] = mapped_column(Text, default="")
-    value_types: Mapped[str] = mapped_column(Text, default="[]") # JSON list of strings
-    referenced_fields: Mapped[str] = mapped_column(Text, default="[]") # JSON list of strings
-    referenced_objects: Mapped[str] = mapped_column(Text, default="[]") # JSON list of strings
-    data_gaps: Mapped[str] = mapped_column(Text, default="[]") # JSON string
+    value_types: Mapped[list] = mapped_column(JSON, default=list)
+    referenced_fields: Mapped[list] = mapped_column(JSON, default=list)
+    referenced_objects: Mapped[list] = mapped_column(JSON, default=list)
+    data_gaps: Mapped[list] = mapped_column(JSON, default=list)
     review_status: Mapped[str] = mapped_column(String(50), default="pending")
     generated_by: Mapped[str] = mapped_column(String(50), default="llm")
     confidence: Mapped[float] = mapped_column(Float, default=0.0)

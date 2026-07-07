@@ -17,7 +17,7 @@ async def update_raw_fields_tags(session: AsyncSession, job_id: str, field_value
             update(RawField)
             .where(RawField.job_id == job_id, RawField.raw_name == field_val.raw_field)
             .values(
-                tags=json.dumps(field_val.value_tags, ensure_ascii=False) if field_val.value_tags else "[]",
+                tags=field_val.value_tags if field_val.value_tags else [],
                 tag_evidence=field_val.reasoning
             )
         )

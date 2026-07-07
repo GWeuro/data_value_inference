@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, Enum, ForeignKey, Text
+from sqlalchemy import String, Enum, ForeignKey, Text, JSON
 import enum
 from .base import Base, TimestampMixin, uuid_pk
 
@@ -44,8 +44,8 @@ class BusinessBrief(Base, TimestampMixin):
     current_decision_process: Mapped[str] = mapped_column(Text, default="")
     decision_frequency: Mapped[str] = mapped_column(String(100), default="")
     cost_of_error: Mapped[str] = mapped_column(Text, default="")
-    current_data_sources: Mapped[str] = mapped_column(Text, default="[]")  # JSON string
-    contacts: Mapped[str] = mapped_column(Text, default="[]")  # JSON string
+    current_data_sources: Mapped[list] = mapped_column(JSON, default=list)
+    contacts: Mapped[list] = mapped_column(JSON, default=list)
     review_status: Mapped[str] = mapped_column(String(50), default="draft")
 
     project: Mapped[Project] = relationship(back_populates="brief")

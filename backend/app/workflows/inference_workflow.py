@@ -42,7 +42,7 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
     await session.flush()
 
     try:
-        scenario_ids = json.loads(job.scenario_ids or '["base"]')
+        scenario_ids = job.scenario_ids or ["base"]
         scenario_context = load_scenario_context(scenario_ids)
 
         # 1. 字段解析
@@ -91,7 +91,7 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
                 "domain_policy": "保持通用，不绑定具体行业",
                 "scenario_ids": scenario_context.scenario_ids,
             },
-            user_goals=job.goals and json.loads(job.goals) or [],
+            user_goals=job.goals or [],
             raw_fields=raw_fields_payload,
             rule_candidates=rule_candidates,
             historical_confirmed_cases=[],

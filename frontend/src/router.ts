@@ -42,10 +42,10 @@ const router = createRouter({
         { path: 'valuation', name: 'valuation', component: ValuationPage, meta: { title: 'P11 价值估算页' } },
         { path: 'simulation', name: 'simulation', component: SimulationPage, meta: { title: 'P12 情景模拟页' } },
         { path: 'report', name: 'report', component: ReportPage, meta: { title: 'P13 报告生成页' } },
-        { path: 'assets', name: 'assets', component: AssetsPage, meta: { title: 'P14 资产回写页' } },
-        { path: 'settings', name: 'settings', component: SettingsPage, meta: { title: 'P15 系统设置页' } }
+        { path: 'assets', name: 'assets', component: AssetsPage, meta: { title: 'P14 资产回写页' } }
       ]
     },
+    { path: '/projects/:id/settings', name: 'settings', component: SettingsPage, meta: { title: 'P15 系统设置页' } },
     { path: '/projects/:pathMatch(.*)*', redirect: '/projects' }
   ],
   scrollBehavior() {

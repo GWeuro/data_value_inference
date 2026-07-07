@@ -27,7 +27,7 @@ async def test_run_inference_marks_field_parse_errors_failed():
                 id=job_id,
                 name="too few fields",
                 raw_input="生物多样性，昆虫种类",
-                goals=json.dumps(["使用场景"], ensure_ascii=False),
+                goals=["使用场景"],
                 status=JobStatus.created,
             )
         )
@@ -65,7 +65,7 @@ async def test_run_inference_returns_base_scenario_trace():
                 id=job_id,
                 name="base scenario trace",
                 raw_input="用户ID，订单状态，手机号，城市",
-                goals=json.dumps(["使用场景"], ensure_ascii=False),
+                goals=["使用场景"],
                 status=JobStatus.created,
             )
         )

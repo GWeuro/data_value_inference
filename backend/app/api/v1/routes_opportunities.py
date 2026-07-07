@@ -1,4 +1,4 @@
-import json
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
@@ -23,10 +23,10 @@ async def list_opportunities(project_id: str, session: AsyncSession = Depends(ge
             "issue": c.business_issue,
             "action": c.business_action,
             "kpi": c.target_kpi,
-            "valueType": ", ".join(json.loads(c.value_types)) if c.value_types else "",
+            "valueType": ", ".join(c.value_types) if c.value_types else "",
             "status": c.review_status,
-            "fields": json.loads(c.referenced_fields) if c.referenced_fields else [],
-            "dataGaps": json.loads(c.data_gaps) if c.data_gaps else []
+            "fields": c.referenced_fields or [],
+            "dataGaps": c.data_gaps or []
         })
     return response
 
@@ -39,8 +39,8 @@ async def generate_opportunities(project_id: str, session: AsyncSession = Depend
         business_issue="无法准确预测用户复购意向，营销资源投放粗放",
         business_action="针对高复购概率用户减少补贴，针对中等概率用户定向发放券",
         target_kpi="复购率、营销ROI",
-        value_types=json.dumps(["营销优化", "收入增长"]),
-        referenced_fields=json.dumps(["user_id", "order_time", "order_amount"]),
+        value_types=["营销优化", "收入增长"],
+        referenced_fields=["user_id", "order_time", "order_amount"],
         review_status="pending",
         confidence=0.88
     )
@@ -64,11 +64,11 @@ async def get_opportunity(project_id: str, opportunity_id: str, session: AsyncSe
         "currentDecision": card.current_decision,
         "action": card.business_action,
         "kpi": card.target_kpi,
-        "valueType": ", ".join(json.loads(card.value_types)) if card.value_types else "",
+        "valueType": ", ".join(card.value_types) if card.value_types else "",
         "status": card.review_status,
-        "fields": json.loads(card.referenced_fields) if card.referenced_fields else [],
-        "objects": json.loads(card.referenced_objects) if card.referenced_objects else [],
-        "dataGaps": json.loads(card.data_gaps) if card.data_gaps else [],
+        "fields": card.referenced_fields or [],
+        "objects": card.referenced_objects or [],
+        "dataGaps": card.data_gaps or [],
         "generatedBy": card.generated_by,
         "confidence": card.confidence
     }

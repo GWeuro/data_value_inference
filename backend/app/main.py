@@ -5,6 +5,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .core.config import settings
+from .core.logging_config import LoggingMiddleware
 from .api.v1 import routes_health, routes_jobs, routes_reviews, routes_auth, routes_fields, routes_projects, routes_opportunities, routes_valuation, routes_reports
 from .db.session import Base, engine
 # Import models to ensure they are registered on the Base metadata
@@ -20,18 +21,24 @@ app = FastAPI(title="Data Value Inference Engine", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+app.add_middleware(LoggingMiddleware)
+
 
 @app.on_event("startup")
 async def on_startup():
-    # Automatically create tables in dev/prod on startup if they don't exist
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    # Only automatically create tables in dev/test if explicitly allowed (baseline for schema migration)
+    # Production environments MUST use Alembic migrations
+    import os
+    auto_create = os.getenv("AUTO_CREATE_TABLES", "false").lower() == "true"
+    if settings.env in ("dev", "test") and auto_create:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
 
 
 app.include_router(routes_health.router, prefix="/api/v1")

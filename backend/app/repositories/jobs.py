@@ -14,8 +14,8 @@ async def create_job(session: AsyncSession, payload: CreateJobRequest) -> Infere
         name=payload.name,
         input_type=payload.input_type,
         raw_input=payload.raw_input,
-        goals=json.dumps(payload.goals, ensure_ascii=False),
-        scenario_ids=json.dumps(payload.scenario_ids or ["base"], ensure_ascii=False),
+        goals=payload.goals,
+        scenario_ids=payload.scenario_ids or ["base"],
     )
     session.add(job)
     await session.flush()
@@ -66,8 +66,8 @@ async def get_job_by_id(session: AsyncSession, job_id: UUID) -> InferenceJob | N
 def build_job_detail(job: InferenceJob) -> JobDetailResponse:
     from ..models.llm import ResultType
 
-    goals = json.loads(job.goals or "[]")
-    scenario_ids = json.loads(job.scenario_ids or '["base"]')
+    goals = job.goals or []
+    scenario_ids = job.scenario_ids or ["base"]
 
     single_field_values = []
     emergent_scenarios = []
@@ -80,7 +80,7 @@ def build_job_detail(job: InferenceJob) -> JobDetailResponse:
         results = []
 
     for res in results:
-        payload = json.loads(res.payload_json)
+        payload = res.payload_json
         if res.result_type == ResultType.single_field:
             single_field_values.append(payload)
         elif res.result_type == ResultType.emergent_scenario:

@@ -2,109 +2,100 @@ import type { Field, Opportunity, FlowStep, JobDetail, SingleFieldValue } from '
 
 export const demoProject = {
   id: 'demo-project',
-  name: '核心业务运营效率诊断',
-  client: 'CLIENT-A',
-  industry: '通用业务运营',
+  name: '国网输电通道误报治理',
+  client: '国家电网',
+  industry: '电力运检',
   deliveryMode: 'standard',
   stage: 'cards_confirmed',
-  owner: '产品/知识工程师 A',
+  owner: '高唯',
   llmStatus: 'enabled',
   role: '产品/知识工程师',
-  goal: '缩短高优先级业务事件的闭环时长',
-  kpi: '高优先级事件平均闭环时长',
-  process: '运营负责人每天根据事件等级、历史处理结果和当前资源状态调整处理优先级',
-  decisionFrequency: '每日',
-  costOfError: '关键事件处理延迟、重复处理和资源占用增加'
+  goal: '降低输电通道监控隐患告警的误报率，拦截无效告警，减少一线核查工时浪费',
+  kpi: '隐患告警误报拦截率',
+  process: '人工核查人员每日对视频监控系统产生的告警逐一核查，结合气象、工作票等信息判断是否为误报',
+  decisionFrequency: '实时',
+  costOfError: '一线班组每天花费大量时间核查无效告警（误报），导致人力浪费，或因漏报导致输电线路安全事故'
 }
 
 export const dataSources = [
-  { code: 'SRC-01', name: '核心业务系统', status: '已确认' },
-  { code: 'SRC-02', name: '事件记录系统', status: '已确认' },
-  { code: 'SRC-03', name: '处理工单系统', status: '已确认' },
-  { code: 'SRC-04', name: '结果评价系统', status: '已确认' },
-  { code: 'SRC-05', name: '资源状态数据', status: '部分可用' }
+  { code: 'SRC-01', name: '输电通道视频监控系统', status: '已确认' },
+  { code: 'SRC-02', name: '微气象监测系统', status: '已确认' },
+  { code: 'SRC-03', name: '运检管理系统(工作票)', status: '已确认' },
+  { code: 'SRC-04', name: '历史告警与复核系统', status: '已确认' },
+  { code: 'SRC-05', name: '无人机巡检核查系统', status: '部分可用' }
 ]
 
 export const demoFields: Field[] = [
-  { name: 'subject_id', source: 'SRC-01', tag: 'IDENTITY', use: '识别业务主体', status: '已确认' },
-  { name: 'event_id', source: 'SRC-02', tag: 'IDENTITY', use: '识别业务事件', status: '已确认' },
-  { name: 'event_time', source: 'SRC-02', tag: 'TIME', use: '事件发生时间', status: '已确认' },
-  { name: 'event_type', source: 'SRC-02', tag: 'BEHAVIOR', use: '事件类型', status: '已确认' },
-  { name: 'priority_level', source: 'SRC-02', tag: 'RISK', use: '当前优先级', status: '候选' },
-  { name: 'status_code', source: 'SRC-01', tag: 'STATUS', use: '当前状态', status: '已确认' },
-  { name: 'action_type', source: 'SRC-03', tag: 'BEHAVIOR', use: '处理动作', status: '已确认' },
-  { name: 'action_result', source: 'SRC-03', tag: 'PERFORMANCE', use: '处理结果', status: '已确认' },
-  { name: 'processing_duration', source: 'SRC-03', tag: 'PERFORMANCE', use: '闭环时长', status: '已确认' },
-  { name: 'cost_amount', source: 'SRC-03', tag: 'VALUE', use: '处理成本', status: '已确认' },
-  { name: 'feedback_score', source: 'SRC-04', tag: 'QUALITY', use: '结果评价', status: '已确认' },
-  { name: 'resource_availability', source: 'SRC-05', tag: 'STATUS', use: '当前可用资源', status: '部分可用' },
-  { name: 'root_cause_code', source: '未提供', tag: 'DECISION', use: '事件根因', status: '缺失' }
+  { name: 'tower_id', source: 'SRC-01', tag: 'IDENTITY', use: '识别隐患关联杆塔', status: '已确认' },
+  { name: 'alarm_id', source: 'SRC-01', tag: 'IDENTITY', use: '标识原始告警事件', status: '已确认' },
+  { name: 'alarm_time', source: 'SRC-01', tag: 'TIME', use: '告警触发时间戳', status: '已确认' },
+  { name: 'alarm_type', source: 'SRC-01', tag: 'BEHAVIOR', use: '告警隐患类型描述', status: '已确认' },
+  { name: 'humidity', source: 'SRC-02', tag: 'STATUS', use: '环境相对湿度数值', status: '已确认' },
+  { name: 'wind_speed', source: 'SRC-02', tag: 'STATUS', use: '风速风向监测数值', status: '已确认' },
+  { name: 'work_ticket_id', source: 'SRC-03', tag: 'DECISION', use: '当前杆塔区段的工作票ID', status: '已确认' },
+  { name: 'work_status', source: 'SRC-03', tag: 'STATUS', use: '检修计划工作状态', status: '已确认' },
+  { name: 'review_result', source: 'SRC-04', tag: 'PERFORMANCE', use: '人工复核误报/真实结论', status: '已确认' },
+  { name: 'labor_hours', source: 'SRC-04', tag: 'VALUE', use: '人工现场核查消耗工时', status: '已确认' },
+  { name: 'video_stream_status', source: 'SRC-01', tag: 'QUALITY', use: '视频流连通率及质量评分', status: '已确认' },
+  { name: 'drone_verification_status', source: 'SRC-05', tag: 'STATUS', use: '无人机复检确认状态', status: '部分可用' },
+  { name: 'camera_id', source: 'SRC-01', tag: 'IDENTITY', use: '监控摄像机ID属性', status: '已确认' },
+  { name: 'fire_danger_index', source: '未提供', tag: 'RISK', use: '森林防火火险指数', status: '缺失' },
+  { name: 'line_name', source: 'SRC-01', tag: 'RELATION', use: '关联输电线路名称', status: '已确认' }
 ]
 
 export const businessObjects = [
-  { object: '业务主体', fields: 'subject_id', status: '已确认' },
-  { object: '业务事件', fields: 'event_id、event_time、event_type、priority_level', status: '已确认' },
-  { object: '处理动作', fields: 'action_type、action_result、processing_duration', status: '已确认' },
-  { object: '资源状态', fields: 'resource_availability', status: '候选，需补充' },
-  { object: '结果评价', fields: 'feedback_score、cost_amount', status: '已确认' }
+  { object: '空间与资产层', fields: 'tower_id、camera_id、line_name', status: '已确认' },
+  { object: '风险事件层', fields: 'alarm_id、alarm_time、alarm_type', status: '已确认' },
+  { object: '证据与上下文层', fields: 'humidity、wind_speed、work_ticket_id、work_status', status: '已确认' },
+  { object: '业务操作与闭环层', fields: 'review_result、labor_hours、video_stream_status', status: '已确认' }
 ]
 
 export const demoOpportunities: Opportunity[] = [
   {
-    title: '优化高优先级业务事件处理顺序',
-    issue: '当前优先级主要依赖事件等级，缺少历史处理效果和资源状态的联合判断',
-    action: '按风险、历史处理结果和资源可用性调整处理顺序',
-    kpi: '高优先级事件平均闭环时长',
+    title: '基于微气象与历史样本核验云雾误报山火',
+    issue: '视频监控AI识别算法受能见度、水汽影响，常将云雾误判为山火烟雾，导致大量无效核查。',
+    action: '结合湿度、风速及该点位历史误报率，对低火险天气下的山火告警进行置信度纠偏。',
+    kpi: '山火烟雾告警误报率 (降低 75%)',
     valueType: '提效、避险',
-    status: '已确认',
-    fields: ['event_type', 'priority_level', 'action_result', 'processing_duration'],
-    dataGaps: ['resource_availability', 'root_cause_code']
+    status: 'confirmed',
+    fields: ['alarm_type', 'humidity', 'wind_speed', 'review_result'],
+    dataGaps: ['fire_danger_index']
   },
   {
-    title: '降低重复处理事件比例',
-    issue: '相似事件的历史处理结果没有被稳定用于新事件判断',
-    action: '为相似事件推荐已验证处理路径',
-    kpi: '重复处理事件比例',
+    title: '基于运检工作票核验计划作业误报外破',
+    issue: '吊车等施工机械进入通道进行正常的计划内检修时，被监控算法误报为外力破坏隐患。',
+    action: '自动比对同一杆塔、时段的检修工作票，对匹配的工作计划告警进行白名单自动过滤。',
+    kpi: '外破告警自动过滤率 (过滤 90%)',
     valueType: '提效',
-    status: '候选',
-    fields: ['event_type', 'action_result', 'feedback_score'],
-    dataGaps: ['root_cause_code']
+    status: 'confirmed',
+    fields: ['alarm_type', 'work_ticket_id', 'work_status', 'tower_id'],
+    dataGaps: ['drone_verification_status']
   },
   {
-    title: '提前识别高风险业务事件',
-    issue: '风险等级与处理资源没有形成统一排序依据',
-    action: '提前标记可能延迟闭环的事件',
-    kpi: '高风险事件延迟率',
+    title: '基于空间校验与无人机补证核验局部机械漏识别',
+    issue: '吊车臂架局部被遮挡时，AI算法置信度过低，容易漏报引起外破事故。',
+    action: '对处于施工高发区、周边有许可施工项目的低置信度告警，触发无人机抵近补证拍摄核验。',
+    kpi: '高风险隐患漏报率 (降低 95%)',
     valueType: '避险',
-    status: '候选',
-    fields: ['priority_level', 'status_code', 'resource_availability'],
-    dataGaps: ['root_cause_code']
-  },
-  {
-    title: '优化资源分配与处理节奏',
-    issue: '资源可用性只被人工临时参考，缺少结构化留痕',
-    action: '按资源状态调整处理批次和责任分配',
-    kpi: '资源占用时长',
-    valueType: '提效、降本',
-    status: '候选',
-    fields: ['resource_availability', 'processing_duration', 'cost_amount'],
-    dataGaps: []
+    status: 'confirmed',
+    fields: ['alarm_type', 'video_stream_status', 'drone_verification_status', 'camera_id'],
+    dataGaps: ['fire_danger_index']
   }
 ]
 
 export const dataGaps = [
-  { need: '事件类型与时间', importance: '必需', status: 'available', suggestion: '使用现有事件记录' },
-  { need: '历史处理结果', importance: '必需', status: 'available', suggestion: '使用现有工单结果' },
-  { need: '当前资源可用性', importance: '必需', status: 'partial', suggestion: '补齐更新频率和负责人' },
-  { need: '事件根因编码', importance: '可选', status: 'missing', suggestion: '在事件复盘中增加结构化记录' },
-  { need: '结果评价', importance: '增强', status: 'available', suggestion: '使用现有反馈数据' }
+  { need: '告警时间与类型', importance: '必需', status: 'available', suggestion: '使用监控系统事件记录' },
+  { need: '微气象环境湿度', importance: '必需', status: 'available', suggestion: '从微气象监测系统直接接入' },
+  { need: '检修工作票数据', importance: '必需', status: 'available', suggestion: '从运检系统定时同步' },
+  { need: '森林防火火险指数', importance: '可选', status: 'missing', suggestion: '需向气象局采购外部气象数据源' },
+  { need: '无人机复检确认状态', importance: '增强', status: 'partial', suggestion: '需要配置无人机巡检系统接口' }
 ]
 
 export const valueVariables = [
-  { variable: 'A 单次业务动作价值', lower: '2,000', upper: '5,000', unit: 'CNY/次', source: '业务负责人估算，待客户确认' },
-  { variable: 'DELTA_P 判断改善区间', lower: '0.08', upper: '0.15', unit: '比例', source: '候选假设' },
-  { variable: 'F 年发生频次', lower: '100', upper: '180', unit: '次/年', source: '业务简报' },
-  { variable: 'E 可审计系数', lower: '0.50', upper: '0.70', unit: '比例', source: '当前证据完整度' }
+  { variable: 'A 单次业务动作价值', lower: '300', upper: '800', unit: 'CNY/次', source: '人工现场核查平均成本(含车辆、人工、时效)' },
+  { variable: 'DELTA_P 判断改善区间', lower: '0.65', upper: '0.78', unit: '比例', source: '历史误报率和过滤置信度' },
+  { variable: 'F 年发生频次', lower: '12,000', upper: '18,000', unit: '次/年', source: '月度告警统计数据' },
+  { variable: 'E 可审计系数', lower: '0.80', upper: '0.90', unit: '比例', source: '现场闭环核查记录可信度' }
 ]
 
 export const flowSteps: Omit<FlowStep, 'path'>[] = [
@@ -124,8 +115,8 @@ export const flowSteps: Omit<FlowStep, 'path'>[] = [
 ]
 
 export const reviewRows = [
-  { object: '机会卡片', name: '优化高优先级业务事件处理顺序', action: '确认', reviewer: '产品/知识工程师 A', time: '演示态', reason: '字段引用完整，进入数据缺口与价值估算' },
-  { object: '字段标签', name: 'processing_duration', action: '确认', reviewer: '产品/知识工程师 A', time: '演示态', reason: '可作为闭环时长度量字段' }
+  { object: '机会卡片', name: '基于微气象与历史样本核验云雾误报山火', action: '确认', reviewer: '高唯', time: '演示态', reason: '字段引用完整，进入数据缺口与价值估算' },
+  { object: '字段标签', name: 'humidity', action: '确认', reviewer: '高唯', time: '演示态', reason: '可作为微气象背景环境校验字段' }
 ]
 
 export function fieldsFromJob(job?: JobDetail | null): Field[] {

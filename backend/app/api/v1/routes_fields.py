@@ -1,4 +1,3 @@
-import json
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, or_
@@ -35,27 +34,20 @@ async def search_fields_by_scenario(
             "fields": []
         }
 
-    # Build OR condition for each tag
-    conditions = []
-    for tag in relevant_tags:
-        conditions.append(RawField.tags.like(f'%"{tag}"%'))
-    
-    stmt = select(RawField).where(or_(*conditions))
+    stmt = select(RawField)
     result = await session.execute(stmt)
-    fields = result.scalars().all()
+    all_fields = result.scalars().all()
 
     response_fields = []
-    for f in fields:
-        try:
-            tags_list = json.loads(f.tags) if f.tags else []
-        except:
-            tags_list = []
-        response_fields.append({
-            "job_id": f.job_id,
-            "raw_name": f.raw_name,
-            "tags": tags_list,
-            "tag_evidence": f.tag_evidence
-        })
+    for f in all_fields:
+        tags_list = f.tags or []
+        if any(tag in tags_list for tag in relevant_tags):
+            response_fields.append({
+                "job_id": f.job_id,
+                "raw_name": f.raw_name,
+                "tags": tags_list,
+                "tag_evidence": f.tag_evidence
+            })
 
     return {
         "scenario_id": scenario_id,

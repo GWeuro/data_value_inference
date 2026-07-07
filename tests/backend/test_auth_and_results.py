@@ -40,7 +40,7 @@ def test_build_job_detail_mapping_with_results():
         name="Test Data Value inference",
         input_type="paste",
         raw_input="user_id, amount, timestamp",
-        goals=json.dumps(["analyse values"]),
+        goals=["analyse values"],
         status=JobStatus.succeeded,
         field_count=3,
         created_at=datetime.now()
@@ -49,19 +49,19 @@ def test_build_job_detail_mapping_with_results():
     # Attach results relations
     result_field = InferenceResult(
         result_type=ResultType.single_field,
-        payload_json=json.dumps({
+        payload_json={
             "raw_field": "user_id",
             "normalized_meaning": "用户唯一标识",
             "value_tags": ["PII", "ID"],
             "potential_use": "关联分析",
             "confidence": 0.95,
             "reasoning": "Standard identity field"
-        })
+        },
     )
     
     result_scen = InferenceResult(
         result_type=ResultType.emergent_scenario,
-        payload_json=json.dumps({
+        payload_json={
             "fields": ["user_id", "amount"],
             "scenario_name": "欺诈检测",
             "business_goals": ["减少资产损失"],
@@ -70,9 +70,8 @@ def test_build_job_detail_mapping_with_results():
             "confidence": 0.88,
             "why_combination_matters": "用户和金额联合推理出欺诈概率",
             "data_gaps": []
-        })
-    )
-    
+        }
+    )    
     job.results = [result_field, result_scen]
     
     detail = build_job_detail(job)

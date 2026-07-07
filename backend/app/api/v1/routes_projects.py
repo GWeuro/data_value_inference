@@ -48,13 +48,12 @@ async def create_project(
     
     # If raw_input is provided, create a job for compatibility
     if req.raw_input:
-        import json
         job = InferenceJob(
             id=project.id,  # Match project id for simplicity in this phase
             name=req.name,
             raw_input=req.raw_input,
-            goals=json.dumps(req.goals) if req.goals else "[]",
-            scenario_ids='["base"]'
+            goals=req.goals or [],
+            scenario_ids=["base"]
         )
         session.add(job)
         
@@ -111,12 +110,11 @@ async def get_project_fields(project_id: str, session: AsyncSession = Depends(ge
     
     response = []
     for f in fields:
-        import json
-        try:
-            tags = json.loads(f.tags) if f.tags else []
+        tags = f.tags or []
+        if isinstance(tags, list):
             tag_str = "、".join(tags)
-        except:
-            tag_str = f.tags or ""
+        else:
+            tag_str = str(tags)
             
         response.append({
             "id": f.id,

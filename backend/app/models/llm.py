@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, Enum, Text, ForeignKey, Integer
+from sqlalchemy import String, Enum, Text, ForeignKey, Integer, JSON
 import enum
 from .base import Base, TimestampMixin, uuid_pk
 
@@ -31,7 +31,7 @@ class InferenceResult(Base, TimestampMixin):
     id: Mapped[str] = uuid_pk()
     job_id: Mapped[str] = mapped_column(ForeignKey("inference_jobs.id", ondelete="CASCADE"))
     result_type: Mapped[ResultType] = mapped_column(Enum(ResultType))
-    payload_json: Mapped[str] = mapped_column(Text)  # JSON string; PG can use JSONB
+    payload_json: Mapped[dict] = mapped_column(JSON)  # PG can use JSONB
     confidence: Mapped[float | None] = mapped_column()
     source: Mapped[ResultSource] = mapped_column(Enum(ResultSource), default=ResultSource.mixed)
     review_status: Mapped[ReviewStatus] = mapped_column(Enum(ReviewStatus), default=ReviewStatus.pending)

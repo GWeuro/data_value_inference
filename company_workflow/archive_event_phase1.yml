@@ -1,0 +1,52 @@
+archive_event_version: v1
+task:
+  project: data_value_inference
+  id: "P01-P03-frontend-refactor"
+  title: "Phase 1: P01-P03 Frontend UI Refactoring"
+task_boundary: 
+  includes: [
+    "提取原型目录中 P01-P15 的全局 CSS 变量与设计系统",
+    "重写前端全局样式表 styles.css",
+    "重写 P01 项目列表页 (ProjectListPage.vue)",
+    "重写 P02 创建项目页 (ProjectCreatePage.vue)",
+    "重写全局应用框架及侧边栏 (WorkbenchLayout.vue)",
+    "重写 P03 项目详情首页 (OverviewPage.vue)",
+    "修复因重写带来的 TypeScript 类型定义冲突"
+  ]
+  excludes: [
+    "P04-P07 的业务数据导入与审查界面重构",
+    "P08-P15 的价值评估及报告生成界面重构"
+  ]
+done_definition: "全局设计系统完成注入，且 P01、P02、P03 三大核心入口页面在前端完全 1:1 还原 HTML 原型的布局与交互样式，且 TypeScript 编译与构建成功无报错。"
+completion_status: completed
+follow_up_policy: "后续任务 P04-P07 归入 V1 (Phase 2)，P08-P15 归入 V2 (Phase 3)。"
+
+summary:
+  change_summary: "完成 UI 1:1 还原原型的第一期 (Phase 1) 改造工作。提取了全套 Vanilla CSS 变量与原子类，完成了顶栏、侧边栏导航的状态绑定，并高保真还原了项目列表、创建项目表单、项目详情总览的 3 个页面，使其与原型 HTML 视觉与结构完全一致。"
+  decisions: "为避免单次上下文过载，将15个页面的还原划分为三期执行。本期专注于构建全局 Layout 基座及前 3 个业务核心流转页。"
+  next_actions:
+    - action: "执行 Phase 2 重构，覆盖 P04 业务简报、P05 字段导入、P06 字段审核、P07 业务对象映射"
+      horizon: V1
+    - action: "执行 Phase 3 重构，覆盖 P08-P15 (卡片评估、数据缺口、情景模拟、资产报告与设置)"
+      horizon: V2
+  risks: "目前依赖静态提取的原型 CSS 变量。如果在 P04-P15 还原过程中遇到特异的组件样式（如复杂的表格与卡片），可能需要追加定义全局组件样式。"
+  validation: "执行了 `npm run typecheck` 和 `vite build` 确保无 TypeScript 错误，且通过内嵌浏览器子代理验证了 P01 界面的渲染，视觉布局、品牌标识、阶段过滤等均正常呈现。"
+
+execution:
+  models_used:
+    - agent: gemini_cli
+      executor: antigravity
+      display_name: Antigravity IDE
+      cli_model_id: claude_opus_4.6
+      effort: medium
+      provider: unknown
+      source: workflow
+      status: success
+
+knowledge_sync:
+  - object: project_master_spec.md
+    path: /home/gawain/projects/data_value_inference/03_code/project_master_spec.md
+    needs_sync: false
+  - object: acceptance_checklist.md
+    path: /home/gawain/projects/data_value_inference/03_code/acceptance_checklist.md
+    needs_sync: false

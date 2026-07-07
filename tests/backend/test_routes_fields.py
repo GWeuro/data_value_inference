@@ -1,5 +1,5 @@
 import pytest
-from httpx import AsyncClient
+from httpx import AsyncClient, ASGITransport
 import json
 
 from app.main import app
@@ -29,18 +29,18 @@ async def test_search_fields_by_scenario():
         session.add(InferenceJob(id="job3", name="job3", raw_input=""))
         await session.flush()
         
-        session.add(RawField(job_id="job1", raw_name="身份证", position_index=0, tags=json.dumps(["personal_info"])))
-        session.add(RawField(job_id="job2", raw_name="手机号", position_index=0, tags=json.dumps(["contact", "personal_info"])))
-        session.add(RawField(job_id="job3", raw_name="订单金额", position_index=0, tags=json.dumps(["transaction"])))
+        session.add(RawField(job_id="job1", raw_name="身份证", position_index=0, tags=["IDENTITY"]))
+        session.add(RawField(job_id="job2", raw_name="手机号", position_index=0, tags=["RELATION", "IDENTITY"]))
+        session.add(RawField(job_id="job3", raw_name="订单金额", position_index=0, tags=["NON_EXISTENT_TAG"]))
         await session.commit()
     
-    async with AsyncClient(app=app, base_url="http://test") as client:
-        # Search for base scenario (which may require 'personal_info' or 'contact')
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        # Search for base scenario
         response = await client.get("/api/v1/fields/search_by_scenario", params={"scenario_id": "base"})
         assert response.status_code == 200
         data = response.json()
         assert data["scenario_id"] == "base"
-        assert "personal_info" in data["matched_tags"] or "contact" in data["matched_tags"]
+        assert "IDENTITY" in data["matched_tags"] or "RELATION" in data["matched_tags"]
         
         # Check if the fields are correctly returned
         field_names = [f["raw_name"] for f in data["fields"]]

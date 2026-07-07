@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import model_validator
 from sqlalchemy.engine import URL
 
 
@@ -33,6 +34,22 @@ class Settings(BaseSettings):
     # Auth
     secret_key: str = "super-secret-dev-key-change-in-prod"
     signup_code: str = "engine-secret"
+
+    # Security
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+    @model_validator(mode="after")
+    def validate_production_security(self) -> "Settings":
+        if self.env in ("prod", "staging", "production"):
+            if self.secret_key == "super-secret-dev-key-change-in-prod":
+                raise ValueError("SECRET_KEY must be changed in production environments")
+            if self.signup_code == "engine-secret":
+                raise ValueError("SIGNUP_CODE must be changed in production environments")
+            if self.llm_provider == "openai" and (not self.llm_api_key or self.llm_api_key == "sk-demo"):
+                raise ValueError("Valid LLM_API_KEY is required in production when using OpenAI provider")
+            if not self.cors_origins or self.cors_origins == ["http://localhost:5173", "http://127.0.0.1:5173"] or "*" in self.cors_origins:
+                raise ValueError("CORS_ORIGINS must be explicitly configured and restrictive in production")
+        return self
 
     @property
     def resolved_database_url(self) -> str:

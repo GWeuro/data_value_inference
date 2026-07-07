@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, Integer, Enum, ForeignKey, Text
+from sqlalchemy import String, Integer, Enum, ForeignKey, Text, JSON
 import enum
 from .base import Base, TimestampMixin, uuid_pk
 
@@ -26,8 +26,8 @@ class InferenceJob(Base, TimestampMixin):
     name: Mapped[str] = mapped_column(String(100))
     input_type: Mapped[InputType] = mapped_column(Enum(InputType), default=InputType.paste)
     raw_input: Mapped[str] = mapped_column(Text)
-    goals: Mapped[str] = mapped_column(Text, default="[]")  # JSON string for dev; can migrate to JSONB in PG
-    scenario_ids: Mapped[str] = mapped_column(Text, default='["base"]')
+    goals: Mapped[list] = mapped_column(JSON, default=list)  # JSON in PG maps to JSONB
+    scenario_ids: Mapped[list] = mapped_column(JSON, default=lambda: ["base"])
     status: Mapped[JobStatus] = mapped_column(Enum(JobStatus), default=JobStatus.created)
     field_count: Mapped[int] = mapped_column(Integer, default=0)
     error_code: Mapped[str | None] = mapped_column(String(100), nullable=True)
@@ -48,7 +48,7 @@ class RawField(Base):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     data_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
     position_index: Mapped[int] = mapped_column(Integer, default=0)
-    tags: Mapped[str | None] = mapped_column(Text, nullable=True)
-    tag_evidence: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tags: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    tag_evidence: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
     job: Mapped[InferenceJob] = relationship(back_populates="raw_fields")
