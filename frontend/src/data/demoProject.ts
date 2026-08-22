@@ -99,19 +99,19 @@ export const valueVariables = [
 ]
 
 export const flowSteps: Omit<FlowStep, 'path'>[] = [
-  { id: 'overview', page: 'P03', title: '项目详情首页', status: 'completed' },
-  { id: 'brief', page: 'P04', title: '业务简报', status: 'completed' },
-  { id: 'import', page: 'P05', title: '字段导入', status: 'completed' },
-  { id: 'field-review', page: 'P06', title: '字段审核', status: 'completed' },
-  { id: 'objects', page: 'P07', title: '业务对象映射', status: 'completed' },
-  { id: 'opportunities', page: 'P08', title: '机会卡片列表', status: 'completed' },
-  { id: 'opportunity-detail', page: 'P09', title: '机会卡片详情', status: 'current' },
-  { id: 'data-gaps', page: 'P10', title: '数据缺口', status: 'available' },
-  { id: 'valuation', page: 'P11', title: '价值估算', status: 'available' },
-  { id: 'simulation', page: 'P12', title: '情景模拟', status: 'available' },
-  { id: 'report', page: 'P13', title: '报告生成', status: 'available' },
-  { id: 'assets', page: 'P14', title: '资产回写', status: 'locked' },
-  { id: 'settings', page: 'P15', title: '系统设置', status: 'available' }
+  { id: 'overview', title: '项目详情首页', status: 'completed' },
+  { id: 'brief', title: '业务简报', status: 'completed' },
+  { id: 'import', title: '字段导入', status: 'completed' },
+  { id: 'field-review', title: '字段审核', status: 'completed' },
+  { id: 'objects', title: '业务对象映射', status: 'completed' },
+  { id: 'opportunities', title: '机会卡片列表', status: 'completed' },
+  { id: 'opportunity-detail', title: '机会卡片详情', status: 'current' },
+  { id: 'data-gaps', title: '数据缺口', status: 'available' },
+  { id: 'valuation', title: '价值估算', status: 'available' },
+  { id: 'simulation', title: '情景模拟', status: 'available' },
+  { id: 'report', title: '报告生成', status: 'available' },
+  { id: 'assets', title: '资产回写', status: 'locked' },
+  { id: 'settings', title: '系统设置', status: 'available' }
 ]
 
 export const reviewRows = [

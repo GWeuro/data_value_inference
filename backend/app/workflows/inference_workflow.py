@@ -5,8 +5,10 @@ from typing import Dict
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
 
 from ..models.job import JobStatus
+from ..models.project import Project
 from ..repositories.inference_results import replace_inference_results
 from ..repositories.jobs import get_job_by_id
 from ..repositories.raw_fields import replace_raw_fields, update_raw_fields_tags
@@ -15,8 +17,9 @@ from ..services.field_parser import parse_raw_fields
 from ..services.rule_engine import suggest_tags, suggest_combinations
 from ..services.scenario_loader import load_scenario_context
 from ..services.llm_gateway import PromptPayload, complete_json
+from ..services.agent_evidence import ensure_agent_output_is_causal_safe, load_project_agent_evidence
 from ..services.result_validator import validate_inference_result
-from ..services.limix_adapter import extract_structural_features
+from ..core.config import settings
 from ..core.errors import APIError
 
 
@@ -84,6 +87,16 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
             {"name": f.name, "description": "", "data_type": "", "sample_values": []}
             for f in raw_fields_inputs
         ]
+        model_evidence: list[dict] = []
+        causal_evidence: list[dict] = []
+        if settings.model_capabilities_enabled or settings.causal_capabilities_enabled:
+            project_id = await session.scalar(
+                select(Project.id).where(Project.id == str(job.id))
+            )
+            if project_id is not None:
+                model_evidence, causal_evidence = await load_project_agent_evidence(
+                    session, project_id
+                )
         payload = PromptPayload(
             task_context={
                 "product_name": "数据价值推理引擎",
@@ -95,15 +108,9 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
             raw_fields=raw_fields_payload,
             rule_candidates=rule_candidates,
             historical_confirmed_cases=[],
-            limix_features=None,
+            model_evidence=model_evidence,
+            causal_evidence=causal_evidence,
         )
-
-        # 3.5. 尝试调用 LimiX 抽取数据层面的结构化特征 (Mock for now, checking logic if enabled)
-        # In a real scenario, this flag could come from job or global config
-        # We will always try to extract it for this evaluation branch
-        limix_features = await extract_structural_features(job.raw_input)
-        if limix_features:
-            payload.limix_features = limix_features
 
         common_prompt = "\n\n".join(fragment.content for fragment in scenario_context.prompt_fragments)
         system_prompt = _load_prompt("emergence_v1.md")
@@ -114,6 +121,7 @@ async def run_inference(job_id: UUID, session: AsyncSession) -> InferenceRespons
 
         # 4. 调用 LLM / Mock
         llm_raw = await complete_json(payload, output_schema_json, system_prompt, user_prompt_template)
+        ensure_agent_output_is_causal_safe(llm_raw, payload.causal_evidence)
     except APIError as e:
         job.status = JobStatus.failed
         job.error_code = e.detail["error"]["code"]

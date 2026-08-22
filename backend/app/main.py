@@ -6,16 +6,18 @@ from fastapi.staticfiles import StaticFiles
 
 from .core.config import settings
 from .core.logging_config import LoggingMiddleware
-from .api.v1 import routes_health, routes_jobs, routes_reviews, routes_auth, routes_fields, routes_projects, routes_opportunities, routes_valuation, routes_reports
+from .api.v1 import routes_health, routes_jobs, routes_reviews, routes_auth, routes_fields, routes_projects, routes_opportunities, routes_valuation, routes_reports, routes_delivery, routes_model_runs
 from .db.session import Base, engine
 # Import models to ensure they are registered on the Base metadata
 from .models.job import InferenceJob, RawField
 from .models.llm import InferenceResult
-from .models.user import User
+from .models.user import RefreshSession, User
 from .models.project import Project, BusinessBrief
 from .models.opportunity import OpportunityCard, BusinessObject
 from .models.valuation import DataGap, ValuationVariable
 from .models.report import Report, AssetVersion
+from .models import alpha  # noqa: F401
+from .models import evidence  # noqa: F401
 
 app = FastAPI(title="Data Value Inference Engine", version="0.1.0")
 
@@ -50,6 +52,8 @@ app.include_router(routes_projects.router, prefix="/api/v1")
 app.include_router(routes_opportunities.router, prefix="/api/v1")
 app.include_router(routes_valuation.router, prefix="/api/v1")
 app.include_router(routes_reports.router, prefix="/api/v1")
+app.include_router(routes_delivery.router, prefix="/api/v1")
+app.include_router(routes_model_runs.router, prefix="/api/v1")
 
 frontend_path = Path(__file__).resolve().parents[2] / "frontend"
 frontend_dist_path = frontend_path / "dist"

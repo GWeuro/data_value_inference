@@ -5,6 +5,8 @@ from sqlalchemy.future import select
 from ...db.session import get_session
 from ...models.report import Report
 from ...models.project import Project
+from ...models.user import User
+from .routes_auth import get_current_user
 
 router = APIRouter(tags=["reports"])
 
@@ -16,14 +18,22 @@ VALUATION_VARIABLE_ALIASES = {
 }
 
 @router.get("/projects/{project_id}/reports")
-async def list_reports(project_id: str, session: AsyncSession = Depends(get_session)):
+async def list_reports(
+    project_id: str,
+    session: AsyncSession = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+):
     stmt = select(Report).where(Report.project_id == project_id)
     result = await session.execute(stmt)
     reports = result.scalars().all()
     return [{"id": r.id, "title": r.title, "content": r.content, "status": r.status, "createdAt": r.created_at} for r in reports]
 
 @router.post("/projects/{project_id}/reports/generate")
-async def generate_report(project_id: str, session: AsyncSession = Depends(get_session)):
+async def generate_report(
+    project_id: str,
+    session: AsyncSession = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+):
     stmt = select(Project).where(Project.id == project_id)
     result = await session.execute(stmt)
     project = result.scalars().first()
@@ -57,14 +67,30 @@ async def generate_report(project_id: str, session: AsyncSession = Depends(get_s
             * selected_vars["F"].upper
             * selected_vars["E"].upper
         )
-        report_content = f"价值区间：{v_low:,.0f} - {v_high:,.0f} CNY/年，非收益承诺。\n包含 {opps_count} 个已确认机会。\n系统已生成初步模拟结果。"
+        report_content = (
+            f"价值区间：{v_low:,.0f} - {v_high:,.0f} CNY/年，非收益承诺。\n"
+            f"包含 {opps_count} 个已确认机会。\n"
+            "规则型情景模拟尚未接入本报告草稿，客户版导出前必须补齐准入检查。"
+        )
     else:
-        report_content = f"价值区间：8,000 - 94,500 CNY/年，非收益承诺。\n包含 {opps_count} 个已确认机会。\n系统已生成初步模拟结果。"
+        report_content = (
+            f"价值区间：8,000 - 94,500 CNY/年，非收益承诺。\n"
+            f"包含 {opps_count} 个已确认机会。\n"
+            "价值变量不完整，规则型情景模拟尚未接入本报告草稿。"
+        )
         
     report_title = f"{project.name if project else '未知项目'} 诊断摘要"
     
-    report = Report(project_id=project_id, title=report_title, content=report_content, status="published")
-    session.add(report)
+    draft_result = await session.execute(
+        select(Report).where(Report.project_id == project_id, Report.status == "draft")
+    )
+    report = draft_result.scalars().first()
+    if report:
+        report.title = report_title
+        report.content = report_content
+    else:
+        report = Report(project_id=project_id, title=report_title, content=report_content, status="draft")
+        session.add(report)
     await session.commit()
     await session.refresh(report)
     

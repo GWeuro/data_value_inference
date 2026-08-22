@@ -29,18 +29,16 @@
       <RouterLink
         v-for="step in navSteps"
         :key="step.id"
-        class="nav-item"
+        class="nav-item no-index"
         :class="{ current: step.id === pageId, locked: step.locked }"
         :to="step.path"
       >
-        <span class="nav-index">{{ step.code }}</span>
         <span class="nav-label">{{ step.title }}</span>
         <span class="nav-state" :class="navStateClass(step)"></span>
       </RouterLink>
 
       <div class="sidebar-title">系统</div>
-      <RouterLink class="nav-item" :class="{ current: pageId === 'settings' }" :to="`/projects/${projectId}/settings`">
-        <span class="nav-index">P15</span>
+      <RouterLink class="nav-item no-index" :class="{ current: pageId === 'settings' }" :to="`/projects/${projectId}/settings`">
         <span class="nav-label">系统设置</span>
         <span class="nav-state available"></span>
       </RouterLink>
@@ -70,11 +68,13 @@
         :job="job"
         :fields="fields"
         :opportunities="opportunities"
+        :gates="gates"
         :business-role="isBusinessRole"
         :loading="loading"
         :running-inference="runningInference"
         :project-id="projectId"
         @run-inference="runInference"
+        @refresh-data="loadData"
       />
     </main>
   </div>
@@ -84,7 +84,7 @@
 import { computed, ref, watch, onMounted, provide } from 'vue'
 import { useRoute } from 'vue-router'
 import { api } from '../services/api'
-import type { JobDetail, Field, Opportunity, Project } from '../types'
+import type { GateStatus, JobDetail, Field, Opportunity, Project } from '../types'
 
 const route = useRoute()
 const job = ref<JobDetail | null>(null)
@@ -94,6 +94,7 @@ const error = ref('')
 const projectContext = ref<Project | null>(null)
 const fields = ref<Field[]>([])
 const opportunities = ref<Opportunity[]>([])
+const gates = ref<GateStatus[]>([])
 
 const role = ref(localStorage.getItem('workbench_role') || '产品/知识工程师')
 const llmMode = ref<'enabled' | 'degraded'>('enabled')
@@ -117,7 +118,6 @@ const context = computed(() => {
 
 interface NavStep {
   id: string
-  code: string
   title: string
   path: string
   locked: boolean
@@ -125,25 +125,34 @@ interface NavStep {
 }
 
 const navSteps = computed<NavStep[]>(() => {
+  const gate01Passed = isGatePassed('GATE-01')
+  const gate02Passed = isGatePassed('GATE-02')
+  const gate03Passed = isGatePassed('GATE-03')
+  const gate04Passed = isGatePassed('GATE-04')
   const steps = [
-    { id: 'overview', code: 'P03', title: '项目详情首页', locked: false, completed: false },
-    { id: 'brief', code: 'P04', title: '业务简报', locked: false, completed: true },
-    { id: 'import', code: 'P05', title: '字段导入', locked: false, completed: true },
-    { id: 'field-review', code: 'P06', title: '字段审核', locked: false, completed: true },
-    { id: 'objects', code: 'P07', title: '业务对象映射', locked: false, completed: true },
-    { id: 'opportunities', code: 'P08', title: '机会卡片列表', locked: false, completed: true },
-    { id: 'opportunity-detail', code: 'P09', title: '机会卡片详情', locked: false, completed: true },
-    { id: 'data-gaps', code: 'P10', title: '数据缺口', locked: false, completed: false },
-    { id: 'valuation', code: 'P11', title: '价值估算', locked: false, completed: false },
-    { id: 'simulation', code: 'P12', title: '情景模拟', locked: true, completed: false },
-    { id: 'report', code: 'P13', title: '报告生成', locked: true, completed: false },
-    { id: 'assets', code: 'P14', title: '资产回写', locked: true, completed: false },
+    { id: 'overview', title: '项目详情首页', locked: false, completed: false },
+    { id: 'brief', title: '业务简报', locked: false, completed: gate01Passed },
+    { id: 'import', title: '字段导入', locked: false, completed: gate01Passed },
+    { id: 'field-review', title: '字段审核', locked: false, completed: gate01Passed },
+    { id: 'objects', title: '业务对象映射', locked: false, completed: gate01Passed },
+    { id: 'opportunities', title: '机会卡片列表', locked: !gate01Passed, completed: gate02Passed },
+    { id: 'opportunity-detail', title: '机会卡片详情', locked: !gate01Passed, completed: gate02Passed },
+    { id: 'data-gaps', title: '数据缺口', locked: !gate02Passed, completed: gate03Passed },
+    { id: 'valuation', title: '价值估算', locked: !gate02Passed, completed: gate03Passed },
+    { id: 'simulation', title: '情景模拟', locked: !gate03Passed, completed: gate04Passed },
+    { id: 'report', title: '报告生成', locked: !gate03Passed, completed: gate04Passed },
+    { id: 'assets', title: '资产回写', locked: !gate04Passed, completed: gate04Passed },
   ]
   return steps.map(s => ({
     ...s,
     path: `/projects/${projectId.value}/${s.id}`
-  }))
+}))
 })
+
+function isGatePassed(code: string): boolean {
+  const gate = gates.value.find(item => item.code === code)
+  return Boolean(gate?.passed)
+}
 
 function navStateClass(step: NavStep): string {
   if (step.id === pageId.value) return 'current'
@@ -159,6 +168,7 @@ provide('projectContext', context)
 provide('isRealProject', isRealProject)
 provide('llmMode', llmMode)
 provide('projectId', projectId)
+provide('gates', gates)
 
 async function loadData() {
   loading.value = true
@@ -172,6 +182,7 @@ async function loadData() {
     }
     fields.value = await api.getFields(job.value, projectId.value)
     opportunities.value = await api.getOpportunities(job.value, projectId.value)
+    gates.value = (await api.getGates(projectId.value)).gates
   } catch (err) {
     error.value = err instanceof Error ? err.message : '状态加载失败'
   } finally {

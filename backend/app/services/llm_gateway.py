@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from dataclasses import field
 from typing import Any, Dict
 import json
 from json import JSONDecodeError
@@ -15,7 +16,8 @@ class PromptPayload:
     raw_fields: list[Dict[str, Any]]
     rule_candidates: Dict[str, Any]
     historical_confirmed_cases: list[Dict[str, Any]]
-    limix_features: Dict[str, Any] | None = None
+    model_evidence: list[Dict[str, Any]] = field(default_factory=list)
+    causal_evidence: list[Dict[str, Any]] = field(default_factory=list)
 
 
 async def _call_openai_compatible(json_payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -84,22 +86,15 @@ async def complete_json(payload: PromptPayload, output_schema_json: str, system_
     if settings.llm_provider == "mock":
         fields = [f["name"] for f in payload.raw_fields]
         single_field_values = []
-        is_limix_enhanced = bool(payload.limix_features)
-        base_confidence = 0.95 if is_limix_enhanced else 0.80
-
         for name in fields:
-            # If limix features are present, the LLM 'knows' more about distribution
-            feat_info = payload.limix_features.get(name) if payload.limix_features else None
-            reasoning = f"Mock 推理：结合字段名与LimiX结构特征({feat_info})分析得出。" if feat_info else f"Mock 推理：仅通过字段名 {name} 表面分析得出。"
-
             single_field_values.append(
                 {
                     "raw_field": name,
                     "normalized_meaning": name,
                     "value_tags": ["IDENTITY" if any(k in name.lower() for k in ["id", "编号"]) else "STATUS"],
-                    "potential_use": f"基于 {name} 做精细化分析" if feat_info else f"基于 {name} 做基础统计与分组分析",
-                    "confidence": base_confidence if feat_info else 0.8,
-                    "reasoning": reasoning,
+                    "potential_use": f"基于 {name} 做基础统计与分组分析",
+                    "confidence": 0.8,
+                    "reasoning": f"Mock 推理：仅通过字段名 {name} 的表面语义分析得出，不包含模型证据。",
                 }
             )
         emergent_scenarios = []
@@ -107,11 +102,11 @@ async def complete_json(payload: PromptPayload, output_schema_json: str, system_
             emergent_scenarios.append(
                 {
                     "fields": fields[:3],
-                    "scenario_name": "深度融合交叉场景" if is_limix_enhanced else "基础组合场景",
+                    "scenario_name": "基础组合场景",
                     "business_goals": payload.user_goals or ["增收"],
-                    "logic": "基于LimiX挖掘的非语义字段潜在关联" if is_limix_enhanced else "基于多个字段的组合统计进行业务洞察。",
+                    "logic": "基于多个字段的组合统计进行业务洞察。",
                     "outputs": ["示例指标A", "示例指标B"],
-                    "confidence": 0.9 if is_limix_enhanced else 0.75,
+                    "confidence": 0.75,
                     "why_combination_matters": "多个字段组合后才具有交叉分析意义。",
                     "data_gaps": [],
                 }
@@ -119,7 +114,7 @@ async def complete_json(payload: PromptPayload, output_schema_json: str, system_
         return {
             "single_field_values": single_field_values,
             "emergent_scenarios": emergent_scenarios,
-            "value_summary": "使用 LimiX 特征增强后，挖掘出更深层的价值。" if is_limix_enhanced else "基于当前字段清单，初步形成价值分析结果。",
+            "value_summary": "基于当前字段清单，初步形成价值分析结果。",
             "project_entry_points": ["示例项目切入点1", "示例项目切入点2"],
         }
 
@@ -129,7 +124,14 @@ async def complete_json(payload: PromptPayload, output_schema_json: str, system_
     user_prompt = user_prompt.replace("{{raw_fields_json}}", _json.dumps(payload.raw_fields, ensure_ascii=False))
     user_prompt = user_prompt.replace("{{rule_candidates_json}}", _json.dumps(payload.rule_candidates, ensure_ascii=False))
     user_prompt = user_prompt.replace("{{historical_confirmed_cases_json}}", _json.dumps(payload.historical_confirmed_cases, ensure_ascii=False))
-    user_prompt = user_prompt.replace("{{limix_features_json}}", _json.dumps(payload.limix_features, ensure_ascii=False) if payload.limix_features else "无")
+    user_prompt = user_prompt.replace(
+        "{{model_evidence_json}}",
+        _json.dumps(payload.model_evidence, ensure_ascii=False) if payload.model_evidence else "无",
+    )
+    user_prompt = user_prompt.replace(
+        "{{causal_evidence_json}}",
+        _json.dumps(payload.causal_evidence, ensure_ascii=False) if payload.causal_evidence else "无",
+    )
     user_prompt = user_prompt.replace("{{output_schema_json}}", output_schema_json)
 
     request_payload = {

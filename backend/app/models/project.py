@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, Enum, ForeignKey, Text, JSON
 import enum
-from .base import Base, TimestampMixin, uuid_pk
+from .base import Base, TimestampMixin, VersionedProjectObjectMixin, uuid_pk
 
 class ProjectStage(str, enum.Enum):
     brief_draft = "brief_draft"
@@ -34,7 +34,7 @@ class Project(Base, TimestampMixin):
     brief: Mapped["BusinessBrief"] = relationship(back_populates="project", uselist=False, cascade="all, delete-orphan")
 
 
-class BusinessBrief(Base, TimestampMixin):
+class BusinessBrief(Base, TimestampMixin, VersionedProjectObjectMixin):
     __tablename__ = "business_briefs"
 
     id: Mapped[str] = uuid_pk()
@@ -46,6 +46,5 @@ class BusinessBrief(Base, TimestampMixin):
     cost_of_error: Mapped[str] = mapped_column(Text, default="")
     current_data_sources: Mapped[list] = mapped_column(JSON, default=list)
     contacts: Mapped[list] = mapped_column(JSON, default=list)
-    review_status: Mapped[str] = mapped_column(String(50), default="draft")
 
     project: Mapped[Project] = relationship(back_populates="brief")

@@ -1,0 +1,558 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/aiosqlite@0.21.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "aiosqlite",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"aiosqlite-0.21.0.dist-info/LICENSE\", \"sha256\": \"ab0c171dc3ef8bf325a84bb77d855421f2611335ddf6e08816b2922c4edc0f76\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/aiosqlite@0.21.0",
+      "type": "library",
+      "version": "0.21.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "annotated-types",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"annotated_types-0.8.0.dist-info/licenses/LICENSE\", \"sha256\": \"fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "version": "0.8.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/asyncpg@0.30.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "asyncpg",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"asyncpg-0.30.0.dist-info/LICENSE\", \"sha256\": \"d9222d73fdac50992174076efa04f44f6fbcd9d56155a7c7092e98757042a6f6\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/asyncpg@0.30.0",
+      "type": "library",
+      "version": "0.30.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/data-value-inference@0.1.0",
+      "licenses": [
+        {
+          "expression": "NOASSERTION"
+        }
+      ],
+      "name": "data-value-inference",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "unreviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"METADATA:License\", \"sha256\": \"8560fc6692684d8df52223ff78e30b9630a1cf5a6fa371aae24fca896ae20969\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/data-value-inference@0.1.0",
+      "type": "library",
+      "version": "0.1.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/greenlet@3.5.5",
+      "licenses": [
+        {
+          "expression": "MIT AND PSF-2.0"
+        }
+      ],
+      "name": "greenlet",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"greenlet-3.5.5.dist-info/licenses/LICENSE\", \"sha256\": \"769831d6e5dfaf2c20802faccff1fafb4c2025dd8f6253dfa47fcad59d4d0979\"}, {\"path\": \"greenlet-3.5.5.dist-info/licenses/LICENSE.PSF\", \"sha256\": \"e5ff3c23c110e494cd7d736c10fd96d462457bafeca310840db6527298c7d46b\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/greenlet@3.5.5",
+      "type": "library",
+      "version": "3.5.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/joblib@1.5.3",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "joblib",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"joblib-1.5.3.dist-info/licenses/LICENSE.txt\", \"sha256\": \"42612911c1872c5e4b43f6ae0e8ee59467cd350332241cf72ce90640264fae6a\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/joblib@1.5.3",
+      "type": "library",
+      "version": "1.5.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/numpy@2.3.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "numpy",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"numpy-2.3.0.dist-info/LICENSE.txt\", \"sha256\": \"2046a3130e50b11c01659b3a0d963e6ae0b7436ff8e89cbcfd9e87bc6112d595\"}, {\"path\": \"numpy/_core/include/numpy/random/LICENSE.txt\", \"sha256\": \"fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec\"}, {\"path\": \"numpy/ma/LICENSE\", \"sha256\": \"05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6\"}, {\"path\": \"numpy/random/LICENSE.md\", \"sha256\": \"103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/numpy@2.3.0",
+      "type": "library",
+      "version": "2.3.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/pandas@2.3.2",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "pandas",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"pandas-2.3.2.dist-info/LICENSE\", \"sha256\": \"1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/pandas@2.3.2",
+      "type": "library",
+      "version": "2.3.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic@2.13.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "pydantic",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"pydantic-2.13.4.dist-info/licenses/LICENSE\", \"sha256\": \"a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.13.4",
+      "type": "library",
+      "version": "2.13.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-settings@2.10.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "pydantic-settings",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"pydantic_settings-2.10.1.dist-info/licenses/LICENSE\", \"sha256\": \"eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-settings@2.10.1",
+      "type": "library",
+      "version": "2.10.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-core@2.46.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "pydantic_core",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"pydantic_core-2.46.4.dist-info/licenses/LICENSE\", \"sha256\": \"2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.46.4",
+      "type": "library",
+      "version": "2.46.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "name": "python-dateutil",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"python_dateutil-2.9.0.post0.dist-info/LICENSE\", \"sha256\": \"ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "type": "library",
+      "version": "2.9.0.post0"
+    },
+    {
+      "bom-ref": "pkg:pypi/python-dotenv@1.2.2",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "python-dotenv",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"python_dotenv-1.2.2.dist-info/licenses/LICENSE\", \"sha256\": \"80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/python-dotenv@1.2.2",
+      "type": "library",
+      "version": "1.2.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/pytz@2026.3.post1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "pytz",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"pytz-2026.3.post1.dist-info/LICENSE.txt\", \"sha256\": \"be8b1a37ebe26c592a90f6c0eb33103a7f383ce2f4d7498c0af9a526990a07b8\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/pytz@2026.3.post1",
+      "type": "library",
+      "version": "2026.3.post1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "PyYAML",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"pyyaml-6.0.3.dist-info/licenses/LICENSE\", \"sha256\": \"8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "type": "library",
+      "version": "6.0.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/scikit-learn@1.7.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "scikit-learn",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"scikit_learn-1.7.0.dist-info/COPYING\", \"sha256\": \"fde6cdc0a86c65a845af17086f964f7a38d934467b7f36203894af30ecee7640\"}, {\"path\": \"sklearn/externals/array_api_compat/LICENSE\", \"sha256\": \"4ffd978e3fa18d058d98c66771cfea7ed634aaf7023cf9612b8b55eee9a8f0fe\"}, {\"path\": \"sklearn/externals/array_api_extra/LICENSE\", \"sha256\": \"58494398fe147fdce76a68b2decd4c08ce3a1ea237b6d6785001c15f822c6ed6\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/scikit-learn@1.7.0",
+      "type": "library",
+      "version": "1.7.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/scipy@1.15.3",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "scipy",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"scipy-1.15.3.dist-info/LICENSE.txt\", \"sha256\": \"828cb9a7369c0a9f633ce7c10023f8d822f0f76b54ce25c723361d45b088879a\"}, {\"path\": \"scipy/_lib/_uarray/LICENSE\", \"sha256\": \"c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4\"}, {\"path\": \"scipy/fft/_pocketfft/LICENSE.md\", \"sha256\": \"c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789\"}, {\"path\": \"scipy/sparse/linalg/_eigen/arpack/COPYING\", \"sha256\": \"0926566f9f406178d1214f8cc796e166b1213dd7c05e0c5b461a8b8ac9e50bbe\"}, {\"path\": \"scipy/spatial/qhull_src/COPYING.txt\", \"sha256\": \"34db0c0c4f931861d720555c9cd7a2e228d1290ba29af0f2ee80c41bb2038afb\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/scipy@1.15.3",
+      "type": "library",
+      "version": "1.15.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "six",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"six-1.17.0.dist-info/LICENSE\", \"sha256\": \"4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/six@1.17.0",
+      "type": "library",
+      "version": "1.17.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/sqlalchemy@2.0.43",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "SQLAlchemy",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"sqlalchemy-2.0.43.dist-info/licenses/LICENSE\", \"sha256\": \"9821720b58d4a565b61321007a8ad43ab6991a3959e66cd5db4dd9eae69c7dfc\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/sqlalchemy@2.0.43",
+      "type": "library",
+      "version": "2.0.43"
+    },
+    {
+      "bom-ref": "pkg:pypi/threadpoolctl@3.6.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "threadpoolctl",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"threadpoolctl-3.6.0.dist-info/licenses/LICENSE\", \"sha256\": \"81ac619075248b06e53660b652d10e485f4675f5d0ae0f97ea22370da1f7e23b\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/threadpoolctl@3.6.0",
+      "type": "library",
+      "version": "3.6.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "typing-inspection",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"typing_inspection-0.4.4.dist-info/licenses/LICENSE\", \"sha256\": \"804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.4",
+      "type": "library",
+      "version": "0.4.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "name": "typing_extensions",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"typing_extensions-4.16.0.dist-info/licenses/LICENSE\", \"sha256\": \"3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/tzdata@2026.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "tzdata",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"tzdata-2026.3.dist-info/licenses/LICENSE\", \"sha256\": \"df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46\"}, {\"path\": \"tzdata-2026.3.dist-info/licenses/licenses/LICENSE_APACHE\", \"sha256\": \"c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/tzdata@2026.3",
+      "type": "library",
+      "version": "2026.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/xgboost-cpu@3.1.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "xgboost-cpu",
+      "properties": [
+        {
+          "name": "dvi:license:review_status",
+          "value": "reviewed"
+        },
+        {
+          "name": "dvi:license:evidence",
+          "value": "[{\"path\": \"METADATA:License\", \"sha256\": \"2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608\"}]"
+        }
+      ],
+      "purl": "pkg:pypi/xgboost-cpu@3.1.3",
+      "type": "library",
+      "version": "3.1.3"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "name": "predictive_champion_py311",
+      "type": "application",
+      "version": "dvi-model-policy-2026-08-13-v1"
+    },
+    "properties": [
+      {
+        "name": "dvi:governance:policy_revision",
+        "value": "dvi-model-policy-2026-08-13-v1"
+      },
+      {
+        "name": "dvi:governance:catalog_sha256",
+        "value": "9d4b8233860af18b2f837c42a7cabef2cd083ed809f18c311c1b0b522effd1ee"
+      },
+      {
+        "name": "dvi:environment:actual",
+        "value": "true"
+      }
+    ],
+    "timestamp": "2026-08-12T20:26:20.555318+00:00"
+  },
+  "serialNumber": "urn:uuid:aac2461e-c5ee-4b63-a1f7-3bce006b9893",
+  "specVersion": "1.6",
+  "version": 1
+}

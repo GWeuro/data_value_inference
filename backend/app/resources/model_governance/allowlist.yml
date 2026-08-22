@@ -1,0 +1,172 @@
+policy_revision: dvi-model-policy-2026-08-13-v1
+approved_licenses:
+  - Apache-2.0
+  - BSD-3-Clause
+  - MIT
+packages:
+  - package_id: aiosqlite
+    version: 0.21.0
+    source_commit: 82eb2d2b05c257e247acba561b2548cca7fa365a
+    license: MIT
+    status: license_allowed
+  - package_id: asyncpg
+    version: 0.30.0
+    source_commit: bae282ec79157ca1e0018ea0753edefe14c9d50c
+    license: Apache-2.0
+    status: license_allowed
+  - package_id: numpy
+    version: 2.3.0
+    source_commit: 0532af47d6a815298b7841de00bdbc547104b237
+    allowed_versions:
+      2.2.6:
+        source_commit: 2b686f659642080e2fc708719385de6e8be0955f
+    license: BSD-3-Clause
+    status: license_allowed
+  - package_id: pandas
+    version: 2.3.2
+    source_commit: 4665c10899bc413b639194f6fb8665a5c70f7db5
+    license: BSD-3-Clause
+    status: license_allowed
+  - package_id: scipy
+    version: 1.15.3
+    source_commit: e29dcb65a2040f04819b426a04b60d44a8f69c04
+    license: BSD-3-Clause
+    status: license_allowed
+  - package_id: pydantic
+    version: 2.13.4
+    source_commit: cf67d4b3193c3fe43ede18612ed62785eee11382
+    license: MIT
+    status: license_allowed
+  - package_id: PyYAML
+    version: 6.0.3
+    source_commit: 49790e73684bebad1df05ef8d828fa12f685bffb
+    license: MIT
+    status: license_allowed
+  - package_id: pydantic-settings
+    version: 2.10.1
+    source_commit: 6bae3ab4fb321434feca35d120f05509d5c4ac55
+    license: MIT
+    status: license_allowed
+  - package_id: SQLAlchemy
+    version: 2.0.43
+    source_commit: a303102a7bfbbb6da992a89b6610d71f080fb5eb
+    license: MIT
+    status: license_allowed
+  - package_id: scikit-learn
+    version: 1.7.0
+    source_commit: 5194440b5d41e73ff436c45e35aa1476223f753c
+    allowed_versions:
+      1.6.1:
+        source_commit: f159b78dc59f250cdde8fe391a21f0bc871960ad
+    license: BSD-3-Clause
+    status: license_allowed
+  - package_id: xgboost-cpu
+    import_name: xgboost
+    version: 3.1.3
+    source_commit: 2ac59440c9e2c42ede340bee553de07db1e0956d
+    license: Apache-2.0
+    status: license_allowed
+  - package_id: tabicl
+    version: 2.1.1
+    source_commit: 59a957cd644be4e1f2e1582757203ecbd630afa2
+    license: BSD-3-Clause
+    status: license_allowed
+  - package_id: tabdpt
+    version: 1.2.0
+    source_commit: 9cfb05e0a6bc380ae6c99c08adc8d50dacd4f246
+    license: Apache-2.0
+    status: license_allowed
+  - package_id: dowhy
+    version: 0.14
+    source_commit: 178ecc9c690a02f2801c1f70da2695f5744186cc
+    license: MIT
+    status: license_allowed
+  - package_id: econml
+    version: 0.16.0
+    source_commit: 8e80e89a0fef058b219e2754bb4ed551e5df52c7
+    license: MIT
+    status: license_allowed
+  - package_id: shap
+    version: 0.48.0
+    source_commit: ea9e71f4a56d67d7b362d6d2eb9c7871169de5e7
+    license: MIT
+    status: license_allowed
+  - package_id: torch
+    version: 2.7.1+cpu
+    source_commit: e2d141dbde55c2a4370fac5165b0561b6af4798b
+    allowed_versions:
+      2.7.1+cu128:
+        source_commit: e2d141dbde55c2a4370fac5165b0561b6af4798b
+    license: BSD-3-Clause
+    status: license_allowed
+profiles:
+  predictive_champion_py311:
+    status: blocked
+    blocked_reason: Actual NumPy/SciPy/scikit-learn Linux wheels contain GPL/LGPL component notices outside the strict policy.
+    direct:
+      aiosqlite: 0.21.0
+      asyncpg: 0.30.0
+      numpy: 2.3.0
+      pandas: 2.3.2
+      pydantic: 2.13.4
+      pydantic-settings: 2.10.1
+      PyYAML: 6.0.3
+      scikit-learn: 1.7.0
+      scipy: 1.15.3
+      SQLAlchemy: 2.0.43
+      xgboost-cpu: 3.1.3
+  tabular_eval_py311:
+    status: blocked
+    blocked_reason: Required transitive tqdm distribution includes MPL-2.0 terms.
+    direct:
+      aiosqlite: 0.21.0
+      asyncpg: 0.30.0
+      numpy: 2.3.0
+      pandas: 2.3.2
+      pydantic: 2.13.4
+      pydantic-settings: 2.10.1
+      PyYAML: 6.0.3
+      scikit-learn: 1.7.0
+      scipy: 1.15.3
+      xgboost-cpu: 3.1.3
+      tabicl: 2.1.1
+      tabdpt: 1.2.0
+      shap: 0.48.0
+      SQLAlchemy: 2.0.43
+      torch: 2.7.1+cpu
+  causal_eval_py311:
+    status: blocked
+    blocked_reason: Required transitive tqdm distribution includes MPL-2.0 terms.
+    direct:
+      aiosqlite: 0.21.0
+      asyncpg: 0.30.0
+      numpy: 2.2.6
+      pandas: 2.3.2
+      pydantic: 2.13.4
+      pydantic-settings: 2.10.1
+      PyYAML: 6.0.3
+      scikit-learn: 1.6.1
+      scipy: 1.15.3
+      dowhy: 0.14
+      econml: 0.16.0
+      shap: 0.48.0
+      SQLAlchemy: 2.0.43
+  tabular_gpu_eval_py311:
+    status: blocked
+    blocked_reason: Required transitive tqdm distribution includes MPL-2.0 terms.
+    direct:
+      aiosqlite: 0.21.0
+      asyncpg: 0.30.0
+      numpy: 2.3.0
+      pandas: 2.3.2
+      pydantic: 2.13.4
+      pydantic-settings: 2.10.1
+      PyYAML: 6.0.3
+      scikit-learn: 1.7.0
+      scipy: 1.15.3
+      xgboost-cpu: 3.1.3
+      tabicl: 2.1.1
+      tabdpt: 1.2.0
+      shap: 0.48.0
+      SQLAlchemy: 2.0.43
+      torch: 2.7.1+cu128

@@ -18,6 +18,7 @@ import SimulationPage from './pages/workbench/SimulationPage.vue'
 import ReportPage from './pages/workbench/ReportPage.vue'
 import AssetsPage from './pages/workbench/AssetsPage.vue'
 import SettingsPage from './pages/workbench/SettingsPage.vue'
+import { api } from './services/api'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -31,21 +32,21 @@ const router = createRouter({
       component: WorkbenchLayout,
       redirect: '/projects/:id/overview',
       children: [
-        { path: 'overview', name: 'overview', component: OverviewPage, meta: { title: 'P03 项目详情首页' } },
-        { path: 'brief', name: 'brief', component: BriefPage, meta: { title: 'P04 业务简报页' } },
-        { path: 'import', name: 'import', component: ImportPage, meta: { title: 'P05 字段导入页' } },
-        { path: 'field-review', name: 'field-review', component: FieldReviewPage, meta: { title: 'P06 字段审核页' } },
-        { path: 'objects', name: 'objects', component: ObjectsPage, meta: { title: 'P07 业务对象映射页' } },
-        { path: 'opportunities', name: 'opportunities', component: OpportunitiesPage, meta: { title: 'P08 机会卡片列表页' } },
-        { path: 'opportunity-detail', name: 'opportunity-detail', component: OpportunityDetailPage, meta: { title: 'P09 机会卡片详情页' } },
-        { path: 'data-gaps', name: 'data-gaps', component: DataGapsPage, meta: { title: 'P10 数据缺口页' } },
-        { path: 'valuation', name: 'valuation', component: ValuationPage, meta: { title: 'P11 价值估算页' } },
-        { path: 'simulation', name: 'simulation', component: SimulationPage, meta: { title: 'P12 情景模拟页' } },
-        { path: 'report', name: 'report', component: ReportPage, meta: { title: 'P13 报告生成页' } },
-        { path: 'assets', name: 'assets', component: AssetsPage, meta: { title: 'P14 资产回写页' } }
+        { path: 'overview', name: 'overview', component: OverviewPage, meta: { title: '项目详情首页' } },
+        { path: 'brief', name: 'brief', component: BriefPage, meta: { title: '业务简报' } },
+        { path: 'import', name: 'import', component: ImportPage, meta: { title: '字段导入' } },
+        { path: 'field-review', name: 'field-review', component: FieldReviewPage, meta: { title: '字段审核' } },
+        { path: 'objects', name: 'objects', component: ObjectsPage, meta: { title: '业务对象映射' } },
+        { path: 'opportunities', name: 'opportunities', component: OpportunitiesPage, meta: { title: '机会卡片列表' } },
+        { path: 'opportunity-detail/:opportunityId?', name: 'opportunity-detail', component: OpportunityDetailPage, meta: { title: '机会卡片详情' } },
+        { path: 'data-gaps', name: 'data-gaps', component: DataGapsPage, meta: { title: '数据缺口' } },
+        { path: 'valuation', name: 'valuation', component: ValuationPage, meta: { title: '价值估算' } },
+        { path: 'simulation', name: 'simulation', component: SimulationPage, meta: { title: '情景模拟' } },
+        { path: 'report', name: 'report', component: ReportPage, meta: { title: '报告生成' } },
+        { path: 'assets', name: 'assets', component: AssetsPage, meta: { title: '资产回写' } },
+        { path: 'settings', name: 'settings', component: SettingsPage, meta: { title: '系统设置' } }
       ]
     },
-    { path: '/projects/:id/settings', name: 'settings', component: SettingsPage, meta: { title: 'P15 系统设置页' } },
     { path: '/projects/:pathMatch(.*)*', redirect: '/projects' }
   ],
   scrollBehavior() {
@@ -53,9 +54,12 @@ const router = createRouter({
   }
 })
 
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
   if (to.meta.public) return true
-  if (!localStorage.getItem('auth_token')) return { path: '/login', query: { redirect: to.fullPath } }
+  if (!localStorage.getItem('auth_token')) {
+    const restored = await api.restoreSession()
+    if (!restored) return { path: '/login', query: { redirect: to.fullPath } }
+  }
   return true
 })
 

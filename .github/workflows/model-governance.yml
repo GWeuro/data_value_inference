@@ -1,0 +1,44 @@
+name: model-governance
+
+on:
+  pull_request:
+    paths:
+      - "backend/app/modeling/**"
+      - "backend/app/resources/model_governance/**"
+      - "requirements/model/**"
+      - "scripts/*model*"
+      - "third_party/model_governance/**"
+      - ".github/workflows/model-governance.yml"
+  push:
+    branches: [main]
+
+jobs:
+  fail-closed-governance:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - run: python -m pip install pydantic==2.13.4 PyYAML==6.0.3 pytest==8.4.2 pip-audit==2.10.1
+      - run: python scripts/model_governance.py validate
+      - run: python scripts/check_model_supply_chain.py
+      - run: PYTHONPATH=backend python -m compileall -q backend/app/modeling scripts
+      - run: >-
+          PYTHONPATH=backend python -m pytest -q
+          tests/backend/test_modeling_contracts.py
+          tests/backend/test_model_governance.py
+          tests/backend/test_model_artifact_promotion.py
+          tests/backend/test_model_evaluation_protocol.py
+          tests/backend/test_causal_protocol_helpers.py
+      - run: pip-audit --requirement requirements/model/predictive-champion.lock --no-deps --disable-pip --progress-spinner off
+      - run: pip-audit --requirement requirements/model/tabular-eval.lock --no-deps --disable-pip --progress-spinner off
+      - run: pip-audit --requirement requirements/model/tabular-gpu-eval.lock --no-deps --disable-pip --progress-spinner off
+      - run: pip-audit --requirement requirements/model/causal-eval.lock --no-deps --disable-pip --progress-spinner off
+      - name: Assert every model runtime remains blocked under the strict policy
+        run: |
+          set +e
+          python scripts/check_model_supply_chain.py --profile predictive_champion_py311 --validate-installed
+          status=$?
+          set -e
+          test "$status" -eq 2

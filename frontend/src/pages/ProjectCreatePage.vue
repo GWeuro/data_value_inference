@@ -15,7 +15,6 @@
     <main class="main" role="main">
       <div class="page-head">
         <div>
-          <div class="eyebrow">P02</div>
           <h1>创建项目页</h1>
           <p>创建诊断项目并建立客户数据隔离边界。</p>
         </div>
@@ -173,6 +172,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
+import { api } from '../services/api'
 
 const router = useRouter()
 const validated = ref(false)
@@ -237,27 +237,15 @@ async function createProject() {
       `notes: ${form.notes || 'none'}`
     ].join('\n')
 
-    const res = await fetch('/api/v1/projects', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('auth_token') || ''}`
-      },
-      body: JSON.stringify({
-        name: form.name,
-        client_name: form.clientName,
-        industry: form.industry,
-        delivery_mode: form.deliveryMode,
-        owner: form.owner,
-        raw_input: rawInput,
-        goals: [form.notes || `${form.industry}数据价值诊断`]
-      })
+    const data = await api.createProject({
+      name: form.name,
+      client_name: form.clientName,
+      industry: form.industry,
+      delivery_mode: form.deliveryMode,
+      owner: form.owner,
+      raw_input: rawInput,
+      goals: [form.notes || `${form.industry}数据价值诊断`]
     })
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}))
-      throw new Error(data.detail || `HTTP ${res.status}`)
-    }
-    const data = await res.json()
     createdId.value = data.id
     createSuccess.value = true
     showToast('项目创建成功')

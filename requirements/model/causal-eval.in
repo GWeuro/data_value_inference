@@ -1,0 +1,14 @@
+# Python 3.11 / Linux x86_64 only. Do not install econml[dowhy]: it pins an older DoWhy.
+aiosqlite==0.21.0
+asyncpg==0.30.0
+numpy==2.2.6
+pandas==2.3.2
+pydantic==2.13.4
+pydantic-settings==2.10.1
+PyYAML==6.0.3
+scikit-learn==1.6.1
+scipy==1.15.3
+shap==0.48.0
+SQLAlchemy==2.0.43
+dowhy==0.14
+econml==0.16.0

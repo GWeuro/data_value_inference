@@ -1,0 +1,12 @@
+policy_revision: dvi-model-policy-2026-08-13-v1
+models:
+  - model_id: limix
+    reason: Commercial use of the referenced weights requires separate authorization.
+  - model_id: tabpfn
+    reason: Default weights and versions can introduce additional or non-commercial terms.
+  - model_id: realtabpfn
+    reason: Referenced weights are restricted to non-commercial use.
+  - model_id: google-tabfm
+    reason: Referenced weights prohibit commercial production use.
+  - model_id: autogluon-dynamic-preset
+    reason: Dynamic presets can materialize models outside the fixed allowlist.

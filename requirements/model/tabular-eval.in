@@ -1,0 +1,16 @@
+# Python 3.11 / Linux x86_64 only. Torch is fixed to the TabDPT reproduction version.
+aiosqlite==0.21.0
+asyncpg==0.30.0
+numpy==2.3.0
+pandas==2.3.2
+pydantic==2.13.4
+pydantic-settings==2.10.1
+PyYAML==6.0.3
+scikit-learn==1.7.0
+scipy==1.15.3
+shap==0.48.0
+SQLAlchemy==2.0.43
+tabdpt==1.2.0
+tabicl==2.1.1
+torch==2.7.1
+xgboost-cpu==3.1.3

@@ -1,0 +1,119 @@
+policy_revision: dvi-model-policy-2026-08-13-v1
+models:
+  - model_id: dummy-classifier
+    package_id: scikit-learn
+    task_types: [binary_classification, multiclass_classification]
+    validated_bounds: {min_rows: 2, max_rows: 1000000, min_features: 1, max_features: 10000, max_classes: 1000}
+    input_support: {numeric: true, categorical: false, missing: false, datetime: requires_preprocessor}
+    devices: [cpu]
+    artifact_id: null
+    status: blocked
+    blocked_reason: Runtime profile contains GPL/LGPL component notices outside the strict policy.
+  - model_id: dummy-regressor
+    package_id: scikit-learn
+    task_types: [regression]
+    validated_bounds: {min_rows: 2, max_rows: 1000000, min_features: 1, max_features: 10000, max_classes: null}
+    input_support: {numeric: true, categorical: false, missing: false, datetime: requires_preprocessor}
+    devices: [cpu]
+    artifact_id: null
+    status: blocked
+    blocked_reason: Runtime profile contains GPL/LGPL component notices outside the strict policy.
+  - model_id: logistic-regression
+    package_id: scikit-learn
+    task_types: [binary_classification, multiclass_classification]
+    validated_bounds: {min_rows: 20, max_rows: 1000000, min_features: 1, max_features: 10000, max_classes: 1000}
+    input_support: {numeric: true, categorical: false, missing: false, datetime: requires_preprocessor}
+    devices: [cpu]
+    artifact_id: null
+    status: blocked
+    blocked_reason: Runtime profile contains GPL/LGPL component notices outside the strict policy.
+  - model_id: linear-regression
+    package_id: scikit-learn
+    task_types: [regression]
+    validated_bounds: {min_rows: 20, max_rows: 1000000, min_features: 1, max_features: 10000, max_classes: null}
+    input_support: {numeric: true, categorical: false, missing: false, datetime: requires_preprocessor}
+    devices: [cpu]
+    artifact_id: null
+    status: blocked
+    blocked_reason: Runtime profile contains GPL/LGPL component notices outside the strict policy.
+  - model_id: hist-gradient-boosting
+    package_id: scikit-learn
+    task_types: [binary_classification, multiclass_classification, regression]
+    validated_bounds: {min_rows: 20, max_rows: 1000000, min_features: 1, max_features: 10000, max_classes: 1000}
+    input_support: {numeric: true, categorical: false, missing: true, datetime: requires_preprocessor}
+    devices: [cpu]
+    artifact_id: null
+    status: blocked
+    blocked_reason: Runtime profile contains GPL/LGPL component notices outside the strict policy.
+  - model_id: xgboost-cpu
+    package_id: xgboost-cpu
+    task_types: [binary_classification, multiclass_classification, regression]
+    validated_bounds: {min_rows: 20, max_rows: 10000000, min_features: 1, max_features: 100000, max_classes: 1000}
+    input_support: {numeric: true, categorical: false, missing: true, datetime: requires_preprocessor}
+    devices: [cpu]
+    artifact_id: null
+    status: blocked
+    blocked_reason: Runtime profile contains GPL/LGPL component notices outside the strict policy.
+  - model_id: xgboost-cpu-default
+    package_id: xgboost-cpu
+    task_types: [binary_classification, multiclass_classification, regression]
+    validated_bounds: {min_rows: 20, max_rows: 10000000, min_features: 1, max_features: 100000, max_classes: 1000}
+    input_support: {numeric: true, categorical: false, missing: true, datetime: requires_preprocessor}
+    devices: [cpu]
+    artifact_id: null
+    status: blocked
+    blocked_reason: Runtime profile contains GPL/LGPL component notices outside the strict policy.
+  - model_id: tabicl-v2-classifier
+    package_id: tabicl
+    task_types: [binary_classification, multiclass_classification]
+    validated_bounds: {min_rows: 300, max_rows: pending_internal_eval, min_features: 2, max_features: pending_internal_eval, max_classes: pending_internal_eval}
+    input_support: {numeric: true, categorical: true, missing: true, datetime: requires_preprocessor}
+    devices: [cpu, cuda]
+    artifact_id: tabicl-classifier-v2-20260212
+    status: blocked
+    blocked_reason: Runtime profile has a mandatory MPL-2.0 transitive dependency.
+  - model_id: tabicl-v2-regressor
+    package_id: tabicl
+    task_types: [regression]
+    validated_bounds: {min_rows: 300, max_rows: pending_internal_eval, min_features: 2, max_features: pending_internal_eval, max_classes: null}
+    input_support: {numeric: true, categorical: true, missing: true, datetime: requires_preprocessor}
+    devices: [cpu, cuda]
+    artifact_id: tabicl-regressor-v2-20260212
+    status: blocked
+    blocked_reason: Runtime profile has a mandatory MPL-2.0 transitive dependency.
+  - model_id: tabdpt-v1-2-classifier
+    package_id: tabdpt
+    task_types: [binary_classification, multiclass_classification]
+    validated_bounds: {min_rows: 300, max_rows: pending_internal_eval, min_features: 2, max_features: pending_internal_eval, max_classes: pending_internal_eval}
+    input_support: {numeric: true, categorical: false, missing: true, datetime: requires_preprocessor}
+    devices: [cpu, cuda]
+    artifact_id: tabdpt-v1-2
+    status: blocked
+    blocked_reason: Runtime profile has mandatory MPL-2.0 transitive dependencies.
+  - model_id: tabdpt-v1-2-regressor
+    package_id: tabdpt
+    task_types: [regression]
+    validated_bounds: {min_rows: 300, max_rows: pending_internal_eval, min_features: 2, max_features: pending_internal_eval, max_classes: null}
+    input_support: {numeric: true, categorical: false, missing: true, datetime: requires_preprocessor}
+    devices: [cpu, cuda]
+    artifact_id: tabdpt-v1-2
+    status: blocked
+    blocked_reason: Runtime profile has mandatory MPL-2.0 transitive dependencies.
+  - model_id: dowhy-linear
+    package_id: dowhy
+    task_types: [causal_ate, causal_att]
+    validated_bounds: {min_rows: 100, max_rows: pending_internal_eval, min_features: 1, max_features: pending_internal_eval, max_classes: null}
+    input_support: {numeric: true, categorical: requires_preprocessor, missing: false, datetime: requires_preprocessor}
+    devices: [cpu]
+    artifact_id: null
+    status: blocked
+    blocked_reason: Runtime profile has a mandatory MPL-2.0 transitive dependency.
+  - model_id: econml-linear-dml
+    package_id: econml
+    task_types: [causal_ate, causal_cate]
+    validated_bounds: {min_rows: 500, max_rows: pending_internal_eval, min_features: 1, max_features: pending_internal_eval, max_classes: null}
+    input_support: {numeric: true, categorical: requires_preprocessor, missing: false, datetime: requires_preprocessor}
+    devices: [cpu]
+    artifact_id: null
+    status: blocked
+    blocked_reason: Runtime profile has mandatory MPL-2.0 transitive dependencies.

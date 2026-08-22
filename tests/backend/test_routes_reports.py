@@ -1,11 +1,15 @@
 import pytest
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from app.core.security import create_access_token, hash_password
 from app.db.session import Base, get_session
 from app.main import app
 from app.models.opportunity import OpportunityCard
 from app.models.project import Project
+from app.models.report import Report
+from app.models.user import User
 from app.models.valuation import ValuationVariable
 
 
@@ -24,6 +28,7 @@ async def test_generate_report_uses_named_valuation_variables():
     app.dependency_overrides[get_session] = override_get_session
 
     async with async_session() as session:
+        session.add(User(username="reporter", hashed_password=hash_password("pw"), is_active=True))
         session.add(Project(id="project1", name="测试项目", client_name="CLIENT-A", industry="电力"))
         session.add(
             OpportunityCard(
@@ -56,13 +61,26 @@ async def test_generate_report_uses_named_valuation_variables():
         await session.commit()
 
     transport = ASGITransport(app=app)
+    token = create_access_token({"sub": "reporter"})
+    headers = {"Authorization": f"Bearer {token}"}
     async with AsyncClient(transport=transport, base_url="http://test") as client:
-        response = await client.post("/api/v1/projects/project1/reports/generate")
+        unauthorized_response = await client.post("/api/v1/projects/project1/reports/generate")
+        response = await client.post("/api/v1/projects/project1/reports/generate", headers=headers)
+        second_response = await client.post("/api/v1/projects/project1/reports/generate", headers=headers)
 
+    assert unauthorized_response.status_code == 401
     assert response.status_code == 200
+    assert second_response.status_code == 200
+    assert second_response.json()["id"] == response.json()["id"]
     content = response.json()["content"]
     assert "1,872,000 - 10,108,800 CNY/年" in content
     assert "包含 1 个已确认机会" in content
+    assert "模拟结果" not in content
+    assert response.json()["status"] == "draft"
+
+    async with async_session() as session:
+        reports = (await session.execute(select(Report))).scalars().all()
+        assert len(reports) == 1
 
     app.dependency_overrides.clear()
     await engine.dispose()

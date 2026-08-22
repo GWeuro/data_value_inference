@@ -8,6 +8,7 @@ __pycache__/
 .coverage
 htmlcov/
 .venv/
+.model-envs/
 venv/
 env/
 
@@ -47,6 +48,8 @@ temp/
 *.db
 uploads/
 exports/
+model_artifacts/
+model_evidence/
 
 # AI files
 AGENTS.md

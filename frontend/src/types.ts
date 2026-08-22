@@ -62,14 +62,16 @@ export interface CreateJobRequest {
 }
 
 export interface Field {
+  id?: string
   name: string
   source: string
   tag: string
   use: string
-  status: '已确认' | '候选' | '部分可用' | '缺失'
+  status: string
 }
 
 export interface Opportunity {
+  id?: string
   title: string
   issue: string
   action: string
@@ -78,11 +80,32 @@ export interface Opportunity {
   status: string
   fields: string[]
   dataGaps: string[]
+  responsibleRole?: string
+  score?: number
+  confidence?: number
+}
+
+export interface GateBlocker {
+  code: string
+  message: string
+  recovery: string
+}
+
+export interface GateStatus {
+  code: string
+  name: string
+  passed: boolean
+  blockers: GateBlocker[]
+}
+
+export interface GateStatusResponse {
+  project_id: string
+  delivery_mode: string
+  gates: GateStatus[]
 }
 
 export interface FlowStep {
   id: string
-  page: string
   title: string
   path: string
   status: 'current' | 'completed' | 'available' | 'locked' | 'needs_revalidation' | 'blocked'

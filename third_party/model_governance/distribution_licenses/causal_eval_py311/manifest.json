@@ -1,0 +1,1013 @@
+{
+  "catalog_sha256": "9d4b8233860af18b2f837c42a7cabef2cd083ed809f18c311c1b0b522effd1ee",
+  "distributions": [
+    {
+      "files": [
+        {
+          "path": "aiosqlite-0.21.0/aiosqlite-0.21.0.dist-info_LICENSE",
+          "sha256": "ab0c171dc3ef8bf325a84bb77d855421f2611335ddf6e08816b2922c4edc0f76",
+          "source_path": "aiosqlite-0.21.0.dist-info/LICENSE"
+        }
+      ],
+      "name": "aiosqlite",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.21.0"
+    },
+    {
+      "files": [
+        {
+          "path": "annotated-types-0.8.0/annotated_types-0.8.0.dist-info_licenses_LICENSE",
+          "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+          "source_path": "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "annotated-types",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "0.8.0"
+    },
+    {
+      "files": [
+        {
+          "path": "asyncpg-0.30.0/asyncpg-0.30.0.dist-info_LICENSE",
+          "sha256": "d9222d73fdac50992174076efa04f44f6fbcd9d56155a7c7092e98757042a6f6",
+          "source_path": "asyncpg-0.30.0.dist-info/LICENSE"
+        }
+      ],
+      "name": "asyncpg",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.30.0"
+    },
+    {
+      "files": [
+        {
+          "path": "causal-learn-0.1.4.8/causal_learn-0.1.4.8.dist-info_LICENSE",
+          "sha256": "9e71f9277846b06991c7121d015186cc21e155c3bc521ec4287fe085ea07da29",
+          "source_path": "causal_learn-0.1.4.8.dist-info/LICENSE"
+        }
+      ],
+      "name": "causal-learn",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.1.4.8"
+    },
+    {
+      "files": [
+        {
+          "path": "cffi-2.1.1/cffi-2.1.1.dist-info_licenses_LICENSE",
+          "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+          "source_path": "cffi-2.1.1.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "cffi",
+      "resolved_spdx_expression": "MIT-0",
+      "review_status": "unreviewed",
+      "version": "2.1.1"
+    },
+    {
+      "files": [
+        {
+          "path": "clarabel-0.11.1/clarabel-0.11.1.dist-info_licenses_LICENSE.md",
+          "sha256": "6e2f382771f8aab58e4868ddd0afe0c2fefe6b54f9681493a9c3d0f32906cfe1",
+          "source_path": "clarabel-0.11.1.dist-info/licenses/LICENSE.md"
+        }
+      ],
+      "name": "clarabel",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.11.1"
+    },
+    {
+      "files": [
+        {
+          "path": "cloudpickle-3.1.2/cloudpickle-3.1.2.dist-info_licenses_LICENSE",
+          "sha256": "3029ea34173e9fdc233ad315dc6b100bd1ea71f529b1c1af97664a272fdc55f5",
+          "source_path": "cloudpickle-3.1.2.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "cloudpickle",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "3.1.2"
+    },
+    {
+      "files": [
+        {
+          "path": "contourpy-1.3.3/contourpy-1.3.3.dist-info_LICENSE",
+          "sha256": "34170979fc64f4f5e6dfa66ef27dec314ffffc5852000c60f4836ec1dfbf156e",
+          "source_path": "contourpy-1.3.3.dist-info/LICENSE"
+        }
+      ],
+      "name": "contourpy",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "1.3.3"
+    },
+    {
+      "files": [
+        {
+          "path": "cvxpy-1.9.2/cvxpy-1.9.2.dist-info_licenses_LICENSE",
+          "sha256": "94d81cb282da837f4ace0df08b52fd1c72e07da9efb52e5aa6d556a5cea5286f",
+          "source_path": "cvxpy-1.9.2.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "cvxpy",
+      "resolved_spdx_expression": "Apache-2.0",
+      "review_status": "unreviewed",
+      "version": "1.9.2"
+    },
+    {
+      "files": [
+        {
+          "path": "cycler-0.12.1/cycler-0.12.1.dist-info_LICENSE",
+          "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408",
+          "source_path": "cycler-0.12.1.dist-info/LICENSE"
+        }
+      ],
+      "name": "cycler",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.12.1"
+    },
+    {
+      "files": [
+        {
+          "path": "cython-3.2.9/METADATA-License.txt",
+          "sha256": "31d33b6815f84ee57fd784c7a88333a776bd3df1532d650bfdad7305d9efbf35",
+          "source_path": "METADATA:License"
+        }
+      ],
+      "name": "cython",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "3.2.9"
+    },
+    {
+      "files": [
+        {
+          "path": "dowhy-0.14/dowhy-0.14.dist-info_licenses_LICENSE",
+          "sha256": "4be08a194b9c970bf9309ac19f09e7deaecb763957091bf08298bf0e897e7eab",
+          "source_path": "dowhy-0.14.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "dowhy",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.14"
+    },
+    {
+      "files": [
+        {
+          "path": "econml-0.16.0/econml-0.16.0.dist-info_licenses_LICENSE",
+          "sha256": "e4503a01022a819cc3654273977885e4984cce87cd06bd81063d1bb36a056250",
+          "source_path": "econml-0.16.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "econml",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "0.16.0"
+    },
+    {
+      "files": [
+        {
+          "path": "fonttools-4.63.0/fonttools-4.63.0.dist-info_licenses_LICENSE",
+          "sha256": "6787208f83f659ccbc2223b2fde952ffa6f7e8aca62f1a8a2bf5bc51bb1b2383",
+          "source_path": "fonttools-4.63.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "fonttools-4.63.0/fonttools-4.63.0.dist-info_licenses_LICENSE.external",
+          "sha256": "94a83aaee0729a0f302d34acc4acecbd9d58366f262429075fe557e4a54b2e69",
+          "source_path": "fonttools-4.63.0.dist-info/licenses/LICENSE.external"
+        }
+      ],
+      "name": "fonttools",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "4.63.0"
+    },
+    {
+      "files": [
+        {
+          "path": "graphviz-0.21/graphviz-0.21.dist-info_licenses_LICENSE.txt",
+          "sha256": "0cf7b80986633eb6eef661617c2a36eba56ec679b2193d28767706aeac33ed6d",
+          "source_path": "graphviz-0.21.dist-info/licenses/LICENSE.txt"
+        },
+        {
+          "path": "graphviz-0.21/graphviz_copying.py",
+          "sha256": "4d5cf71940b8fb3fd3d1b114154370cd40ca5819e5723a646ebdc6a78c652e65",
+          "source_path": "graphviz/copying.py"
+        }
+      ],
+      "name": "graphviz",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "0.21"
+    },
+    {
+      "files": [
+        {
+          "path": "greenlet-3.5.5/greenlet-3.5.5.dist-info_licenses_LICENSE",
+          "sha256": "769831d6e5dfaf2c20802faccff1fafb4c2025dd8f6253dfa47fcad59d4d0979",
+          "source_path": "greenlet-3.5.5.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "greenlet-3.5.5/greenlet-3.5.5.dist-info_licenses_LICENSE.PSF",
+          "sha256": "e5ff3c23c110e494cd7d736c10fd96d462457bafeca310840db6527298c7d46b",
+          "source_path": "greenlet-3.5.5.dist-info/licenses/LICENSE.PSF"
+        }
+      ],
+      "name": "greenlet",
+      "resolved_spdx_expression": "MIT AND PSF-2.0",
+      "review_status": "unreviewed",
+      "version": "3.5.5"
+    },
+    {
+      "files": [
+        {
+          "path": "highspy-1.15.1/highspy-1.15.1.dist-info_licenses_LICENSE.txt",
+          "sha256": "795e6090936bcf2e1a0bfb339053de0c5bb6f3102035ead0ecc0ed4a7c41f1b7",
+          "source_path": "highspy-1.15.1.dist-info/licenses/LICENSE.txt"
+        }
+      ],
+      "name": "highspy",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "1.15.1"
+    },
+    {
+      "files": [
+        {
+          "path": "jinja2-3.1.6/jinja2-3.1.6.dist-info_licenses_LICENSE.txt",
+          "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+          "source_path": "jinja2-3.1.6.dist-info/licenses/LICENSE.txt"
+        }
+      ],
+      "name": "jinja2",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "3.1.6"
+    },
+    {
+      "files": [
+        {
+          "path": "joblib-1.5.3/joblib-1.5.3.dist-info_licenses_LICENSE.txt",
+          "sha256": "42612911c1872c5e4b43f6ae0e8ee59467cd350332241cf72ce90640264fae6a",
+          "source_path": "joblib-1.5.3.dist-info/licenses/LICENSE.txt"
+        }
+      ],
+      "name": "joblib",
+      "resolved_spdx_expression": "BSD-3-Clause",
+      "review_status": "unreviewed",
+      "version": "1.5.3"
+    },
+    {
+      "files": [
+        {
+          "path": "kiwisolver-1.5.0/kiwisolver-1.5.0.dist-info_licenses_LICENSE",
+          "sha256": "529c40e5f67f2f88904657a9f7879ae2f8dc76bc9bfef9cb10d988b48804ed61",
+          "source_path": "kiwisolver-1.5.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "kiwisolver",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "1.5.0"
+    },
+    {
+      "files": [
+        {
+          "path": "lightgbm-4.7.0/lightgbm-4.7.0.dist-info_licenses_LICENSE",
+          "sha256": "ca70f15d841f7e76c8bbd284d25300cd4ae2ef1035e7e5252b13b73449464305",
+          "source_path": "lightgbm-4.7.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "lightgbm",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "4.7.0"
+    },
+    {
+      "files": [
+        {
+          "path": "llvmlite-0.49.0/llvmlite-0.49.0.dist-info_licenses_LICENSE",
+          "sha256": "5d0772f4dc4cb16e6bee2419bfa57c0a129808400e341b87fd9f87cbe6a5963d",
+          "source_path": "llvmlite-0.49.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "llvmlite-0.49.0/llvmlite-0.49.0.dist-info_licenses_LICENSE.thirdparty",
+          "sha256": "dc527293cfc2e4b4d59042e0b204667162845d8548651932f5a9d2f4adfc928b",
+          "source_path": "llvmlite-0.49.0.dist-info/licenses/LICENSE.thirdparty"
+        }
+      ],
+      "name": "llvmlite",
+      "resolved_spdx_expression": "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception",
+      "review_status": "unreviewed",
+      "version": "0.49.0"
+    },
+    {
+      "files": [
+        {
+          "path": "markupsafe-3.0.3/markupsafe-3.0.3.dist-info_licenses_LICENSE.txt",
+          "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+          "source_path": "markupsafe-3.0.3.dist-info/licenses/LICENSE.txt"
+        }
+      ],
+      "name": "markupsafe",
+      "resolved_spdx_expression": "BSD-3-Clause",
+      "review_status": "unreviewed",
+      "version": "3.0.3"
+    },
+    {
+      "files": [
+        {
+          "path": "matplotlib-3.11.1/matplotlib-3.11.1.dist-info_LICENSE",
+          "sha256": "822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491",
+          "source_path": "matplotlib-3.11.1.dist-info/LICENSE"
+        },
+        {
+          "path": "matplotlib-3.11.1/matplotlib_mpl-data_fonts_ttf_LICENSE_DEJAVU",
+          "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e",
+          "source_path": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU"
+        },
+        {
+          "path": "matplotlib-3.11.1/matplotlib_mpl-data_fonts_ttf_LICENSE_STIX",
+          "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959",
+          "source_path": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX"
+        }
+      ],
+      "name": "matplotlib",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "3.11.1"
+    },
+    {
+      "files": [
+        {
+          "path": "momentchi2-0.1.8/momentchi2-0.1.8.dist-info_LICENSE",
+          "sha256": "b30e51f71ed889a112cfefb072dda9a7e80463f68188996710c9e83c7cd4d26e",
+          "source_path": "momentchi2-0.1.8.dist-info/LICENSE"
+        }
+      ],
+      "name": "momentchi2",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.1.8"
+    },
+    {
+      "files": [
+        {
+          "path": "mpmath-1.3.0/mpmath-1.3.0.dist-info_LICENSE",
+          "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7",
+          "source_path": "mpmath-1.3.0.dist-info/LICENSE"
+        }
+      ],
+      "name": "mpmath",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "1.3.0"
+    },
+    {
+      "files": [
+        {
+          "path": "narwhals-2.24.0/narwhals-2.24.0.dist-info_licenses_LICENSE.md",
+          "sha256": "811445f30147b8f0c9d444c9025fd528f9532c54b7b83f6e2368473dc91cfdf0",
+          "source_path": "narwhals-2.24.0.dist-info/licenses/LICENSE.md"
+        }
+      ],
+      "name": "narwhals",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "2.24.0"
+    },
+    {
+      "files": [
+        {
+          "path": "networkx-3.6.1/networkx-3.6.1.dist-info_licenses_LICENSE.txt",
+          "sha256": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33",
+          "source_path": "networkx-3.6.1.dist-info/licenses/LICENSE.txt"
+        }
+      ],
+      "name": "networkx",
+      "resolved_spdx_expression": "BSD-3-Clause",
+      "review_status": "unreviewed",
+      "version": "3.6.1"
+    },
+    {
+      "files": [
+        {
+          "path": "numba-0.67.0/numba-0.67.0.dist-info_licenses_LICENSE",
+          "sha256": "3a70e0a21cad03147246f6363d07bf76fae216c72779707f4ae5db06bcacf067",
+          "source_path": "numba-0.67.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "numba-0.67.0/numba-0.67.0.dist-info_licenses_LICENSES.third-party",
+          "sha256": "fdc60ca21d827beb3835ffc6b7a99bda14a5cfcb379d0c82c05e3c1ff4a482f2",
+          "source_path": "numba-0.67.0.dist-info/licenses/LICENSES.third-party"
+        }
+      ],
+      "name": "numba",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.67.0"
+    },
+    {
+      "files": [
+        {
+          "path": "numpy-2.2.6/numpy-2.2.6.dist-info_LICENSE.txt",
+          "sha256": "c002bd26de7dc7aa464250a0de063d58fe55974452e4389e5c21c350a820bf06",
+          "source_path": "numpy-2.2.6.dist-info/LICENSE.txt"
+        },
+        {
+          "path": "numpy-2.2.6/numpy__core_include_numpy_random_LICENSE.txt",
+          "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+          "source_path": "numpy/_core/include/numpy/random/LICENSE.txt"
+        },
+        {
+          "path": "numpy-2.2.6/numpy_ma_LICENSE",
+          "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+          "source_path": "numpy/ma/LICENSE"
+        },
+        {
+          "path": "numpy-2.2.6/numpy_random_LICENSE.md",
+          "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+          "source_path": "numpy/random/LICENSE.md"
+        }
+      ],
+      "name": "numpy",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "2.2.6"
+    },
+    {
+      "files": [
+        {
+          "path": "osqp-1.1.3/osqp-1.1.3.dist-info_licenses_LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "source_path": "osqp-1.1.3.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "osqp",
+      "resolved_spdx_expression": "Apache-2.0",
+      "review_status": "unreviewed",
+      "version": "1.1.3"
+    },
+    {
+      "files": [
+        {
+          "path": "packaging-26.3/packaging-26.3.dist-info_licenses_LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "source_path": "packaging-26.3.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "packaging-26.3/packaging-26.3.dist-info_licenses_LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "source_path": "packaging-26.3.dist-info/licenses/LICENSE.APACHE"
+        },
+        {
+          "path": "packaging-26.3/packaging-26.3.dist-info_licenses_LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "source_path": "packaging-26.3.dist-info/licenses/LICENSE.BSD"
+        }
+      ],
+      "name": "packaging",
+      "resolved_spdx_expression": "Apache-2.0 OR BSD-2-Clause",
+      "review_status": "unreviewed",
+      "version": "26.3"
+    },
+    {
+      "files": [
+        {
+          "path": "pandas-2.3.2/pandas-2.3.2.dist-info_LICENSE",
+          "sha256": "1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216",
+          "source_path": "pandas-2.3.2.dist-info/LICENSE"
+        }
+      ],
+      "name": "pandas",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "2.3.2"
+    },
+    {
+      "files": [
+        {
+          "path": "patsy-1.0.2/patsy-1.0.2.dist-info_licenses_LICENSE.txt",
+          "sha256": "3f24a323933d367910f328abfb21f8d17891ef3867d941015de7293a5ba84ebc",
+          "source_path": "patsy-1.0.2.dist-info/licenses/LICENSE.txt"
+        }
+      ],
+      "name": "patsy",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "1.0.2"
+    },
+    {
+      "files": [
+        {
+          "path": "pillow-12.3.0/pillow-12.3.0.dist-info_licenses_LICENSE",
+          "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce",
+          "source_path": "pillow-12.3.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "pillow",
+      "resolved_spdx_expression": "MIT-CMU",
+      "review_status": "unreviewed",
+      "version": "12.3.0"
+    },
+    {
+      "files": [
+        {
+          "path": "pycparser-3.0/pycparser-3.0.dist-info_licenses_LICENSE",
+          "sha256": "0c846399369ea76ddd7b5c44fe6d16497415fcf015f5cbb508c24bf98b81c5b1",
+          "source_path": "pycparser-3.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "pycparser",
+      "resolved_spdx_expression": "BSD-3-Clause",
+      "review_status": "unreviewed",
+      "version": "3.0"
+    },
+    {
+      "files": [
+        {
+          "path": "pydantic-2.13.4/pydantic-2.13.4.dist-info_licenses_LICENSE",
+          "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+          "source_path": "pydantic-2.13.4.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "pydantic",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "2.13.4"
+    },
+    {
+      "files": [
+        {
+          "path": "pydantic-core-2.46.4/pydantic_core-2.46.4.dist-info_licenses_LICENSE",
+          "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a",
+          "source_path": "pydantic_core-2.46.4.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "pydantic-core",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "2.46.4"
+    },
+    {
+      "files": [
+        {
+          "path": "pydantic-settings-2.10.1/pydantic_settings-2.10.1.dist-info_licenses_LICENSE",
+          "sha256": "eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998",
+          "source_path": "pydantic_settings-2.10.1.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "pydantic-settings",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "2.10.1"
+    },
+    {
+      "files": [
+        {
+          "path": "pydot-4.0.1/METADATA-License.txt",
+          "sha256": "adc37366f403835c1470ab2df93d3837d4719372fc1ef8593d922e06f033f8b2",
+          "source_path": "METADATA:License"
+        }
+      ],
+      "name": "pydot",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "4.0.1"
+    },
+    {
+      "files": [
+        {
+          "path": "pyparsing-3.3.2/pyparsing-3.3.2.dist-info_licenses_LICENSE",
+          "sha256": "a5425f9dc14ac74d4c5f0b679e941f2442e32cca7452a4418d5b1a49893ebe4e",
+          "source_path": "pyparsing-3.3.2.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "pyparsing",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "3.3.2"
+    },
+    {
+      "files": [
+        {
+          "path": "python-dateutil-2.9.0.post0/python_dateutil-2.9.0.post0.dist-info_LICENSE",
+          "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e",
+          "source_path": "python_dateutil-2.9.0.post0.dist-info/LICENSE"
+        }
+      ],
+      "name": "python-dateutil",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "2.9.0.post0"
+    },
+    {
+      "files": [
+        {
+          "path": "python-dotenv-1.2.2/python_dotenv-1.2.2.dist-info_licenses_LICENSE",
+          "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+          "source_path": "python_dotenv-1.2.2.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "python-dotenv",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "1.2.2"
+    },
+    {
+      "files": [
+        {
+          "path": "pytz-2026.3.post1/pytz-2026.3.post1.dist-info_LICENSE.txt",
+          "sha256": "be8b1a37ebe26c592a90f6c0eb33103a7f383ce2f4d7498c0af9a526990a07b8",
+          "source_path": "pytz-2026.3.post1.dist-info/LICENSE.txt"
+        }
+      ],
+      "name": "pytz",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "2026.3.post1"
+    },
+    {
+      "files": [
+        {
+          "path": "pyyaml-6.0.3/pyyaml-6.0.3.dist-info_licenses_LICENSE",
+          "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+          "source_path": "pyyaml-6.0.3.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "pyyaml",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "6.0.3"
+    },
+    {
+      "files": [
+        {
+          "path": "qdldl-0.1.9.post1/qdldl-0.1.9.post1.dist-info_licenses_LICENSE",
+          "sha256": "656f63ac3b94a6e9c906acd8f27e7e260a0293d19d77320bf99132f5cd2d1dea",
+          "source_path": "qdldl-0.1.9.post1.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "qdldl",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.1.9.post1"
+    },
+    {
+      "files": [
+        {
+          "path": "scikit-learn-1.6.1/scikit_learn-1.6.1.dist-info_COPYING",
+          "sha256": "fde6cdc0a86c65a845af17086f964f7a38d934467b7f36203894af30ecee7640",
+          "source_path": "scikit_learn-1.6.1.dist-info/COPYING"
+        }
+      ],
+      "name": "scikit-learn",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "1.6.1"
+    },
+    {
+      "files": [
+        {
+          "path": "scipy-1.15.3/scipy-1.15.3.dist-info_LICENSE.txt",
+          "sha256": "828cb9a7369c0a9f633ce7c10023f8d822f0f76b54ce25c723361d45b088879a",
+          "source_path": "scipy-1.15.3.dist-info/LICENSE.txt"
+        },
+        {
+          "path": "scipy-1.15.3/scipy__lib__uarray_LICENSE",
+          "sha256": "c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4",
+          "source_path": "scipy/_lib/_uarray/LICENSE"
+        },
+        {
+          "path": "scipy-1.15.3/scipy_fft__pocketfft_LICENSE.md",
+          "sha256": "c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789",
+          "source_path": "scipy/fft/_pocketfft/LICENSE.md"
+        },
+        {
+          "path": "scipy-1.15.3/scipy_sparse_linalg__eigen_arpack_COPYING",
+          "sha256": "0926566f9f406178d1214f8cc796e166b1213dd7c05e0c5b461a8b8ac9e50bbe",
+          "source_path": "scipy/sparse/linalg/_eigen/arpack/COPYING"
+        },
+        {
+          "path": "scipy-1.15.3/scipy_spatial_qhull_src_COPYING.txt",
+          "sha256": "34db0c0c4f931861d720555c9cd7a2e228d1290ba29af0f2ee80c41bb2038afb",
+          "source_path": "scipy/spatial/qhull_src/COPYING.txt"
+        }
+      ],
+      "name": "scipy",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "1.15.3"
+    },
+    {
+      "files": [
+        {
+          "path": "scs-3.2.11/scs-3.2.11.dist-info_LICENSE",
+          "sha256": "971225e60de450908b7d98dbef667b2ba5ef89a6cf01c9080a5c9ae813fed018",
+          "source_path": "scs-3.2.11.dist-info/LICENSE"
+        }
+      ],
+      "name": "scs",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "3.2.11"
+    },
+    {
+      "files": [
+        {
+          "path": "setuptools-84.0.0/setuptools-84.0.0.dist-info_licenses_LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "source_path": "setuptools-84.0.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_autocommand-2.2.2.dist-info_LICENSE",
+          "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+          "source_path": "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_backports.tarfile-1.2.0.dist-info_LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "source_path": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_importlib_metadata-8.7.1.dist-info_licenses_LICENSE",
+          "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+          "source_path": "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_jaraco.text-4.0.0.dist-info_LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "source_path": "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_jaraco_context-6.1.0.dist-info_licenses_LICENSE",
+          "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+          "source_path": "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_jaraco_functools-4.4.0.dist-info_licenses_LICENSE",
+          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+          "source_path": "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_more_itertools-10.8.0.dist-info_licenses_LICENSE",
+          "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+          "source_path": "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_packaging-26.0.dist-info_licenses_LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "source_path": "setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_packaging-26.0.dist-info_licenses_LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "source_path": "setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.APACHE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_packaging-26.0.dist-info_licenses_LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "source_path": "setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.BSD"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_platformdirs-4.4.0.dist-info_licenses_LICENSE",
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "source_path": "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_tomli-2.4.0.dist-info_licenses_LICENSE",
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "source_path": "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_wheel-0.46.3.dist-info_licenses_LICENSE.txt",
+          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+          "source_path": "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools__vendor_zipp-3.23.0.dist-info_licenses_LICENSE",
+          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+          "source_path": "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools_config_NOTICE",
+          "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+          "source_path": "setuptools/config/NOTICE"
+        },
+        {
+          "path": "setuptools-84.0.0/setuptools_config__validate_pyproject_NOTICE",
+          "sha256": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
+          "source_path": "setuptools/config/_validate_pyproject/NOTICE"
+        }
+      ],
+      "name": "setuptools",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "84.0.0"
+    },
+    {
+      "files": [
+        {
+          "path": "shap-0.48.0/shap-0.48.0.dist-info_licenses_LICENSE",
+          "sha256": "cf5c26305c632e5451b6eed7e0964a36c4cec1102f0c6467db063b3483a19127",
+          "source_path": "shap-0.48.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "shap",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.48.0"
+    },
+    {
+      "files": [
+        {
+          "path": "six-1.17.0/six-1.17.0.dist-info_LICENSE",
+          "sha256": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0",
+          "source_path": "six-1.17.0.dist-info/LICENSE"
+        }
+      ],
+      "name": "six",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "1.17.0"
+    },
+    {
+      "files": [
+        {
+          "path": "slicer-0.0.8/slicer-0.0.8.dist-info_LICENSE",
+          "sha256": "dbc9b3974585925d193a320c798c9e8a70f9d6808cffd784c7e2c5dcf8f5bf72",
+          "source_path": "slicer-0.0.8.dist-info/LICENSE"
+        }
+      ],
+      "name": "slicer",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.0.8"
+    },
+    {
+      "files": [
+        {
+          "path": "sparse-0.19.1/sparse-0.19.1.dist-info_licenses_LICENSE",
+          "sha256": "a93d79b0e4f7fa92b75ce5c304ed44780addfaf92578a7ab3e06e2335a1c514e",
+          "source_path": "sparse-0.19.1.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "sparse",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.19.1"
+    },
+    {
+      "files": [
+        {
+          "path": "sparsediffpy-0.3.0/sparsediffpy-0.3.0.dist-info_licenses_LICENSE",
+          "sha256": "a015573fcf5bfa1a27c54ff72d6053259eb9840ac58f5cc23172f3ea1c54fd5e",
+          "source_path": "sparsediffpy-0.3.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "sparsediffpy",
+      "resolved_spdx_expression": "Apache-2.0",
+      "review_status": "unreviewed",
+      "version": "0.3.0"
+    },
+    {
+      "files": [
+        {
+          "path": "sqlalchemy-2.0.43/sqlalchemy-2.0.43.dist-info_licenses_LICENSE",
+          "sha256": "9821720b58d4a565b61321007a8ad43ab6991a3959e66cd5db4dd9eae69c7dfc",
+          "source_path": "sqlalchemy-2.0.43.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "sqlalchemy",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "2.0.43"
+    },
+    {
+      "files": [
+        {
+          "path": "statsmodels-0.14.6/statsmodels-0.14.6.dist-info_licenses_LICENSE.txt",
+          "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad",
+          "source_path": "statsmodels-0.14.6.dist-info/licenses/LICENSE.txt"
+        },
+        {
+          "path": "statsmodels-0.14.6/statsmodels_LICENSE.txt",
+          "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad",
+          "source_path": "statsmodels/LICENSE.txt"
+        },
+        {
+          "path": "statsmodels-0.14.6/statsmodels_stats_libqsturng_LICENSE.txt",
+          "sha256": "7a1030288821832a2b25b9661034d88bb95db97997d9fbc8e327adeb57ddbe85",
+          "source_path": "statsmodels/stats/libqsturng/LICENSE.txt"
+        }
+      ],
+      "name": "statsmodels",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "0.14.6"
+    },
+    {
+      "files": [
+        {
+          "path": "sympy-1.14.0/sympy-1.14.0.dist-info_licenses_LICENSE",
+          "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+          "source_path": "sympy-1.14.0.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "sympy-1.14.0/sympy_parsing_latex_LICENSE.txt",
+          "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+          "source_path": "sympy/parsing/latex/LICENSE.txt"
+        }
+      ],
+      "name": "sympy",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "1.14.0"
+    },
+    {
+      "files": [
+        {
+          "path": "threadpoolctl-3.6.0/threadpoolctl-3.6.0.dist-info_licenses_LICENSE",
+          "sha256": "81ac619075248b06e53660b652d10e485f4675f5d0ae0f97ea22370da1f7e23b",
+          "source_path": "threadpoolctl-3.6.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "threadpoolctl",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "3.6.0"
+    },
+    {
+      "files": [
+        {
+          "path": "tqdm-4.70.0/METADATA-License.txt",
+          "sha256": "79ec7cf834084bdf811810f6ce3bc849af9a102aff6687e81f0050d80b4b4c57",
+          "source_path": "METADATA:License"
+        }
+      ],
+      "name": "tqdm",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "4.70.0"
+    },
+    {
+      "files": [
+        {
+          "path": "typing-extensions-4.16.0/typing_extensions-4.16.0.dist-info_licenses_LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "source_path": "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "typing-extensions",
+      "resolved_spdx_expression": "PSF-2.0",
+      "review_status": "unreviewed",
+      "version": "4.16.0"
+    },
+    {
+      "files": [
+        {
+          "path": "typing-inspection-0.4.4/typing_inspection-0.4.4.dist-info_licenses_LICENSE",
+          "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+          "source_path": "typing_inspection-0.4.4.dist-info/licenses/LICENSE"
+        }
+      ],
+      "name": "typing-inspection",
+      "resolved_spdx_expression": "MIT",
+      "review_status": "unreviewed",
+      "version": "0.4.4"
+    },
+    {
+      "files": [
+        {
+          "path": "tzdata-2026.3/tzdata-2026.3.dist-info_licenses_LICENSE",
+          "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+          "source_path": "tzdata-2026.3.dist-info/licenses/LICENSE"
+        },
+        {
+          "path": "tzdata-2026.3/tzdata-2026.3.dist-info_licenses_licenses_LICENSE_APACHE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "source_path": "tzdata-2026.3.dist-info/licenses/licenses/LICENSE_APACHE"
+        }
+      ],
+      "name": "tzdata",
+      "resolved_spdx_expression": "NOASSERTION",
+      "review_status": "unreviewed",
+      "version": "2026.3"
+    }
+  ],
+  "policy_revision": "dvi-model-policy-2026-08-13-v1",
+  "profile": "causal_eval_py311",
+  "review": {
+    "evidence_basis": "Raw LICENSE/COPYING/NOTICE files collected from the actual locked environment; SPDX resolution and legal approval remain pending.",
+    "legal_approval_status": "pending",
+    "reviewed_at": null,
+    "reviewed_by": "unreviewed"
+  },
+  "schema_version": "1.0"
+}

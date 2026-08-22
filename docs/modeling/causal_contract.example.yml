@@ -1,0 +1,29 @@
+schema_version: "1.0"
+study_id: replace-with-approved-study-id
+snapshot_uri: ../data/approved_causal_snapshot.csv
+snapshot_sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+row_count: 1000
+question:
+  unit: one eligible entity at treatment decision
+  treatment: treatment
+  outcome: outcome
+  estimand: ATE
+  time_order: treatment timestamp strictly precedes outcome window
+confounders: [pre_treatment_age, pre_treatment_history]
+effect_modifiers: [pre_treatment_segment]
+estimator_strategy: dowhy_econml
+dag: "digraph {pre_treatment_age -> treatment; pre_treatment_age -> outcome; pre_treatment_history -> treatment; pre_treatment_history -> outcome; pre_treatment_segment -> outcome; treatment -> outcome;}"
+dag_revision: replace-with-reviewed-dag-revision
+temporal_order_confirmed: false
+thresholds:
+  minimum_sample_size: 500
+  minimum_propensity: 0.05
+  maximum_propensity: 0.95
+  minimum_overlap_fraction: 0.9
+  maximum_refuter_relative_change: 0.25
+  maximum_unobserved_confounder_relative_change: 0.5
+known_effect_for_synthetic_validation: null
+privacy_class: restricted
+retention_until: 2027-08-13T00:00:00Z
+owner: replace-with-accountable-owner
+approved_at: 2026-08-13T00:00:00Z

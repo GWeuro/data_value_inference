@@ -26,15 +26,38 @@ from app.db.session import Base
 # Make sure models are imported so metadata is populated
 from app.models.job import InferenceJob, RawField
 from app.models.llm import InferenceResult
-from app.models.user import User
+from app.models.user import RefreshSession, User
 from app.models.project import Project, BusinessBrief
 from app.models.opportunity import OpportunityCard, BusinessObject
 from app.models.valuation import DataGap, ValuationVariable
 from app.models.report import Report, AssetVersion
-
+from app.models.alpha import (
+    AssetDisposition,
+    CausalHypothesis,
+    DataField,
+    DataSource,
+    FieldRequirement,
+    FieldTagSuggestion,
+    LLMRun,
+    OperationAudit,
+    PromptVersion,
+    Review,
+    Rule,
+    RuleRun,
+    SemanticTag,
+    SimulationRun,
+    ValueEstimate,
+)
+from app.models.evidence import CausalRun, EvidenceArtifact, ModelRun
 from app.core.config import settings
 
 target_metadata = Base.metadata
+
+
+def migration_database_url() -> str:
+    """Allow an explicit migration-only URL to override application DB_* settings."""
+    return settings.dvi_migration_database_url or settings.resolved_database_url
+
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
@@ -54,7 +77,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = settings.resolved_database_url
+    url = migration_database_url()
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -87,7 +110,7 @@ async def run_async_migrations() -> None:
     """
 
     ini_section = config.get_section(config.config_ini_section, {})
-    ini_section["sqlalchemy.url"] = settings.resolved_database_url
+    ini_section["sqlalchemy.url"] = migration_database_url()
 
     connectable = async_engine_from_config(
         ini_section,

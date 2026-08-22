@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="project-list-page">
     <header class="topbar" role="banner">
       <RouterLink class="brand" to="/projects">
         <strong>唯识数据价值诊断</strong>
@@ -14,7 +14,6 @@
     <main class="main" role="main">
       <div class="page-head">
         <div>
-          <div class="eyebrow">P01</div>
           <h1>项目列表页</h1>
           <p>查看可访问项目、交付阶段、阻塞项和下一步，进入项目工作区。</p>
         </div>
@@ -51,13 +50,13 @@
       <!-- Main state: has projects -->
       <template v-else>
         <!-- 顶部指标摘要 -->
-        <div class="summary-grid">
+        <div class="summary-grid project-summary-grid">
           <div class="summary-card">
             <div class="value">{{ projects.length }}</div>
             <div class="label">项目总数</div>
           </div>
-          <div class="summary-card">
-            <div class="value" style="font-size:18px">{{ stageDistribution }}</div>
+          <div class="summary-card stage-summary-card">
+            <div class="value stage-summary-value" :title="stageDistribution">{{ stageDistribution }}</div>
             <div class="label">阶段分布</div>
           </div>
           <div class="summary-card">
@@ -115,8 +114,8 @@
         </div>
 
         <!-- 项目表格 -->
-        <div v-if="filteredProjects.length > 0" class="card" style="padding:0;overflow-x:auto">
-          <table>
+        <div v-if="filteredProjects.length > 0" class="card project-table-wrap">
+          <table class="project-table">
             <thead>
               <tr>
                 <th>项目名称</th>
@@ -169,6 +168,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { api } from '../services/api'
 
 const router = useRouter()
 const loading = ref(false)
@@ -205,6 +205,31 @@ const allStages = [
   'blocked', 'needs_revalidation', 'cancelled'
 ]
 
+const stageSummaryLabels: Record<string, string> = {
+  brief_draft: '简报草稿',
+  draft: '简报草稿',
+  brief_confirmed: '简报确认',
+  fields_imported: '字段导入',
+  field_review_in_progress: '字段审核',
+  fields_confirmed: '字段确认',
+  cards_generated: '卡片生成',
+  card_review_in_progress: '卡片审核',
+  cards_confirmed: '卡片确认',
+  objects_mapped: '对象映射',
+  analysis_in_review: '分析审核',
+  analysis_confirmed: '分析确认',
+  valuation_done: '估值完成',
+  simulation_completed: '情景完成',
+  report_ready: '报告就绪',
+  report_in_review: '报告审核',
+  report_confirmed: '报告确认',
+  delivered: '已交付',
+  closed: '已关闭',
+  blocked: '已阻塞',
+  needs_revalidation: '待复核',
+  cancelled: '已取消'
+}
+
 const hasFilter = computed(() =>
   filters.value.keyword || filters.value.industry || filters.value.deliveryMode || filters.value.stage
 )
@@ -220,8 +245,14 @@ const filteredProjects = computed(() => {
 })
 
 const stageDistribution = computed(() => {
-  const stages = [...new Set(projects.value.map(p => p.stage))]
-  return stages.join(' / ') || '—'
+  const counts = new Map<string, number>()
+  projects.value.forEach((project) => {
+    const label = stageSummaryLabels[project.stage] || project.stage
+    counts.set(label, (counts.get(label) || 0) + 1)
+  })
+  return [...counts.entries()]
+    .map(([label, count]) => `${label}×${count}`)
+    .join(' · ') || '—'
 })
 
 const blockerCount = computed(() => 0) // Placeholder
@@ -320,9 +351,7 @@ async function loadProjects() {
   loading.value = true
   error.value = ''
   try {
-    const res = await fetch('/api/v1/projects')
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const data = await res.json()
+    const data = await api.listProjects()
     projects.value = data.items || []
   } catch (err) {
     error.value = err instanceof Error ? err.message : '加载失败'
@@ -333,3 +362,89 @@ async function loadProjects() {
 
 onMounted(loadProjects)
 </script>
+
+<style scoped>
+.project-list-page .brand strong {
+  font-size: 18px;
+}
+
+.project-list-page .brand span {
+  font-size: 13px;
+}
+
+.project-list-page .main {
+  font-size: 15px;
+}
+
+.project-list-page .page-head p {
+  font-size: 14px;
+}
+
+.project-summary-grid {
+  display: flex;
+  align-items: stretch;
+}
+
+.project-summary-grid .summary-card {
+  display: grid;
+  flex: 0 0 160px;
+  grid-template-rows: 50px 22px;
+  align-content: center;
+  min-height: 96px;
+  padding: 10px 12px;
+}
+
+.project-summary-grid .stage-summary-card {
+  flex-basis: 340px;
+}
+
+.project-summary-grid .summary-card .value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.stage-summary-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-summary-grid .summary-card .label {
+  margin-top: 0;
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.project-list-page .form-group label {
+  font-size: 13px;
+}
+
+.project-table-wrap {
+  padding: 0;
+  overflow-x: auto;
+}
+
+.project-table {
+  min-width: 1460px;
+  font-size: 14px;
+}
+
+.project-table th {
+  font-size: 13px;
+}
+
+.project-table th,
+.project-table td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.project-table .tag,
+.project-table .gate-progress {
+  font-size: 13px;
+}
+</style>

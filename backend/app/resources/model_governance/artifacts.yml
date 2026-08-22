@@ -1,0 +1,38 @@
+policy_revision: dvi-model-policy-2026-08-13-v1
+artifacts:
+  - artifact_id: tabicl-classifier-v2-20260212
+    filename: tabicl-classifier-v2-20260212.ckpt
+    source_url: https://huggingface.co/jingang/TabICL/resolve/4dcd344ece2c00be9e831fdd35bed57b5ad83e19/tabicl-classifier-v2-20260212.ckpt
+    source_revision: 4dcd344ece2c00be9e831fdd35bed57b5ad83e19
+    sha256: bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0
+    size_bytes: 110368038
+    weight_license: BSD-3-Clause
+    status: blocked
+    blocked_reason: Associated runtime profile is blocked by the strict transitive-license policy.
+  - artifact_id: tabicl-regressor-v2-20260212
+    filename: tabicl-regressor-v2-20260212.ckpt
+    source_url: https://huggingface.co/jingang/TabICL/resolve/4dcd344ece2c00be9e831fdd35bed57b5ad83e19/tabicl-regressor-v2-20260212.ckpt
+    source_revision: 4dcd344ece2c00be9e831fdd35bed57b5ad83e19
+    sha256: 0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a
+    size_bytes: 114324594
+    weight_license: BSD-3-Clause
+    status: blocked
+    blocked_reason: Associated runtime profile is blocked by the strict transitive-license policy.
+  - artifact_id: tabdpt-v1-2
+    filename: tabdpt1_2.safetensors
+    source_url: https://huggingface.co/Layer6/TabDPT/resolve/4462ffbd1d8dea25d4862d30beed4b70cd596ae5/tabdpt1_2.safetensors
+    source_revision: 4462ffbd1d8dea25d4862d30beed4b70cd596ae5
+    sha256: 06680220fd66c4524051706b98c1c659a674d19d3a766cd0bb276505e99faccd
+    size_bytes: 254098072
+    weight_license: Apache-2.0
+    status: blocked
+    blocked_reason: Associated runtime profile is blocked by the strict transitive-license policy.
+  - artifact_id: tabdpt-v1-1
+    filename: tabdpt1_1.safetensors
+    source_url: https://huggingface.co/Layer6/TabDPT/resolve/4462ffbd1d8dea25d4862d30beed4b70cd596ae5/tabdpt1_1.safetensors
+    source_revision: 4462ffbd1d8dea25d4862d30beed4b70cd596ae5
+    sha256: 4ec5d9e94e2502d21bfcf68b3a9a0b73d5520181f58f57712b1f710efedb28c7
+    size_bytes: 307497212
+    weight_license: Apache-2.0
+    status: blocked
+    blocked_reason: Cross-check artifact; associated runtime profile is blocked by the strict transitive-license policy.

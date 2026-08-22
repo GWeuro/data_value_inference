@@ -1,0 +1,17 @@
+FROM python:3.11.15-slim-bookworm@sha256:77923445c077d8eb971b14b2b114a1d9cd4a87edb4c75654820ca4832ee8cb15
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/opt/dvi/backend \
+    HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PIP_NO_CACHE_DIR=1 \
+    RUNTIME_ROLE=model-worker MODEL_CONTRACT_ROOT=/contracts \
+    MODEL_EVIDENCE_ROOT=/evidence MODEL_ARTIFACT_ROOT=/models
+WORKDIR /opt/dvi
+COPY requirements/model/tabular-eval.lock /tmp/profile.lock
+RUN python -m pip install --no-deps --require-hashes \
+    --extra-index-url https://download.pytorch.org/whl/cpu -r /tmp/profile.lock && rm /tmp/profile.lock
+COPY backend ./backend
+COPY scripts ./scripts
+COPY requirements ./requirements
+COPY third_party/model_governance ./third_party/model_governance
+RUN useradd --system --uid 10001 --home /nonexistent --shell /usr/sbin/nologin dvi
+USER 10001:10001
+CMD ["python", "scripts/run_model_worker.py", "--kind", "predictive", "--profile", "tabular_eval_py311"]

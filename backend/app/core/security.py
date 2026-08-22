@@ -41,8 +41,10 @@ def _base64_url_decode(data: str) -> bytes:
     return base64.urlsafe_b64decode(data + padding)
 
 
-def create_access_token(data: dict, expires_in: int = 86400) -> str:
+def create_access_token(data: dict, expires_in: int | None = None) -> str:
     """Create a signed JWT-like access token using HMAC-SHA256."""
+    if expires_in is None:
+        expires_in = settings.access_token_ttl_seconds
     header = {"alg": "HS256", "typ": "JWT"}
     payload = data.copy()
     payload["exp"] = int(time.time()) + expires_in

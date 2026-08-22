@@ -1,0 +1,33 @@
+schema_version: "1.0"
+dataset_id: replace-with-approved-snapshot-id
+snapshot_uri: ../data/approved_snapshot.csv
+snapshot_sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+row_unit: one entity at the decision timestamp
+row_count: 1000
+target:
+  name: outcome
+  task_type: binary_classification
+  definition: Whether the contracted outcome occurs in the prediction horizon.
+  observation_window: 90 days before decision timestamp
+  prediction_horizon: 30 days after decision timestamp
+features:
+  allowed: [feature_1, feature_2, segment]
+  forbidden: [future_outcome, post_decision_value]
+subgroup_columns: [segment]
+split:
+  strategy: entity
+  key: entity_id
+  test_size: 0.2
+  seeds: [11, 23, 37, 53, 71]
+thresholds:
+  primary_metric: roc_auc
+  higher_is_better: true
+  minimum_detectable_effect: 0.01
+  noninferiority_margin: 0.01
+  absolute_slo: 0.7
+  max_p95_latency_ms: 30000
+  max_peak_memory_mb: 16384
+privacy_class: confidential
+retention_until: 2027-08-13T00:00:00Z
+owner: replace-with-accountable-owner
+approved_at: 2026-08-13T00:00:00Z
